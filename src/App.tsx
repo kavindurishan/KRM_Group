@@ -11,26 +11,13 @@ import { KRM_VENTURES, PORTFOLIO_PROJECTS, ProjectItem, VentureItem } from './da
 import { fetchSiteContent } from './services/api';
 
 export const App: React.FC = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('krm-theme');
-      if (saved === 'light' || saved === 'dark') return saved;
-    }
-    return 'dark';
-  });
-
   const [projects, setProjects] = useState<ProjectItem[]>(PORTFOLIO_PROJECTS);
   const [ventures, setVentures] = useState<VentureItem[]>(KRM_VENTURES);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('krm-theme', theme);
-  }, [theme]);
+    document.documentElement.classList.remove('dark');
+    localStorage.removeItem('krm-theme');
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,20 +41,18 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
   return (
-    <div className="min-h-screen bg-white dark:bg-[#030917] text-slate-900 dark:text-slate-100 transition-colors duration-300">
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+    <div className="min-h-screen bg-white text-slate-900">
+      <Navbar />
       <main>
-        <Hero theme={theme} />
-        <GroupEcosystem theme={theme} ventures={ventures} />
+        <Hero theme="light" />
+        <GroupEcosystem theme="light" ventures={ventures} />
         <ServicesSection />
-        <PortfolioSection projects={projects} theme={theme} />
+        <PortfolioSection projects={projects} theme="light" />
         <ProcessAndStack />
         <ContactSection />
       </main>
-      <Footer theme={theme} />
+      <Footer theme="light" />
     </div>
   );
 };
