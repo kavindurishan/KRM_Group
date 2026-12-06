@@ -5,13 +5,24 @@ import {
   Loader2,
   Mail,
   MapPin,
-  MessageSquare,
   Phone,
   Send,
   Sparkles,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 import { submitProjectInquiry } from '../services/api';
+
+const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.007c0 1.766.461 3.49 1.337 5.01L2 22l5.122-1.343a9.97 9.97 0 0 0 4.906 1.287h.004c5.522 0 10.008-4.485 10.008-10.007A9.968 9.968 0 0 0 19.11 4.86 9.967 9.967 0 0 0 12.031 2Zm0 18.254h-.003a8.29 8.29 0 0 1-4.227-1.157l-.303-.18-3.039.797.811-2.963-.197-.314a8.288 8.288 0 0 1-1.273-4.43c0-4.585 3.731-8.316 8.335-8.316 2.226 0 4.318.868 5.891 2.443a8.278 8.278 0 0 1 2.44 5.892c0 4.586-3.732 8.228-8.435 8.228Zm4.568-6.224c-.25-.125-1.48-.73-1.71-.814-.229-.083-.396-.125-.563.125-.166.25-.645.813-.791.98-.146.166-.292.187-.542.062-.25-.125-1.055-.389-2.01-1.24-.743-.663-1.245-1.482-1.39-1.732-.146-.25-.016-.385.11-.51.112-.112.25-.291.374-.437.125-.146.167-.25.25-.417.084-.166.042-.312-.02-.437-.063-.125-.563-1.355-.771-1.855-.203-.487-.41-.421-.563-.429l-.479-.008c-.167 0-.438.062-.667.312-.229.25-.875.855-.875 2.084 0 1.23.896 2.418 1.021 2.585.125.166 1.763 2.692 4.271 3.774.597.258 1.063.412 1.426.527.599.19 1.144.163 1.575.099.481-.072 1.48-.605 1.688-1.189.208-.583.208-1.083.146-1.188-.063-.104-.23-.166-.48-.292Z" />
+  </svg>
+);
 
 const PROJECT_TYPES = [
   'Client Web Application',
@@ -313,9 +324,9 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleWhatsAppLaunch}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-[#03153E] dark:text-slate-100 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-semibold text-[#03153E] bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-500/40 transition-colors cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-emerald-500" />
+                  <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
                   Chat on WhatsApp
                 </button>
               </div>
