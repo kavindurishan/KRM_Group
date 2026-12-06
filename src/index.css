@@ -74,3 +74,207 @@
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
 }
+
+/* ============================================================================
+   KRM GROUP — SIGNATURE CINEMATIC INTRO CHOREOGRAPHY
+   ============================================================================ */
+@keyframes krmLaserDraw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+@keyframes krmLaserFadeOut {
+  0%, 72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes krmRevealPiece {
+  0% {
+    opacity: 0;
+    transform: var(--krm-from);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes krmSheenSweep {
+  0% {
+    transform: translateX(0px) skewX(-26deg);
+  }
+  100% {
+    transform: translateX(1060px) skewX(-26deg);
+  }
+}
+
+@keyframes krmLetterRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes krmProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes krmAuraPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+@keyframes krmSubtitleFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes krmOverlayExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3%);
+  }
+}
+
+@keyframes krmStageExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+}
+
+.krm-intro-aura {
+  animation: krmAuraPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.krm-intro-laser {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: krmLaserDraw 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.krm-intro-laser-group {
+  animation: krmLaserFadeOut 1.35s ease-out forwards;
+}
+
+.krm-piece-k-stem,
+.krm-piece-k-slash,
+.krm-piece-k-leg,
+.krm-piece-r-body,
+.krm-piece-m-body,
+.krm-piece-m-tri {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: krmRevealPiece 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.krm-piece-k-stem {
+  --krm-from: translate3d(0, -30px, 0);
+  animation-delay: 0.34s;
+}
+
+.krm-piece-k-slash {
+  --krm-from: translate3d(-44px, 34px, 0);
+  animation-delay: 0.48s;
+}
+
+.krm-piece-k-leg {
+  --krm-from: translate3d(-26px, -20px, 0);
+  animation-delay: 0.66s;
+}
+
+.krm-piece-r-body {
+  --krm-from: translate3d(-22px, 0, 0) scale(0.97);
+  animation-delay: 0.80s;
+}
+
+.krm-piece-m-body {
+  --krm-from: translate3d(28px, 0, 0) scale(0.97);
+  animation-delay: 0.94s;
+}
+
+.krm-piece-m-tri {
+  --krm-from: translate3d(0, 24px, 0) scale(0.84);
+  animation-delay: 1.12s;
+}
+
+.krm-intro-sheen-bar {
+  transform: translateX(0px) skewX(-26deg);
+  will-change: transform;
+  animation: krmSheenSweep 1.05s cubic-bezier(0.25, 1, 0.5, 1) 1.42s forwards;
+}
+
+.krm-intro-group-letter {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: krmLetterRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.krm-intro-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: krmProgressFill 2.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.krm-intro-subtitle {
+  opacity: 0;
+  animation: krmSubtitleFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.75s forwards;
+}
+
+.krm-intro-overlay-exit {
+  animation: krmOverlayExit 0.68s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.krm-intro-stage-exit {
+  animation: krmStageExit 0.62s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}

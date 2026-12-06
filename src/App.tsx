@@ -7,6 +7,7 @@ import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessAndStack } from './components/ProcessAndStack';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { KrmIntroSplash } from './components/KrmIntroSplash';
 import { KRM_VENTURES, PORTFOLIO_PROJECTS, ProjectItem, VentureItem } from './data/siteData';
 import { fetchSiteContent } from './services/api';
 
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
+      <KrmIntroSplash />
       <Navbar />
       <main>
         <Hero theme="light" />
