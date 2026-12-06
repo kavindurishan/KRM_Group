@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Check, Compass, Cpu, Network, Rocket } from 'lucide-react';
+import { ArrowUpRight, Check, Cpu } from 'lucide-react';
 import { KRM_VENTURES, VentureItem } from '../data/siteData';
 import { KrmLogo } from './KrmLogo';
 
@@ -13,9 +13,6 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
   ventures = KRM_VENTURES,
 }) => {
   const flagship = ventures.find((v) => v.isFlagship) ?? ventures[0] ?? KRM_VENTURES[0];
-  const futureVentures = ventures.filter((v) => v.id !== flagship.id);
-
-  const icons = [Rocket, Compass, Network];
 
   return (
     <section
@@ -27,18 +24,18 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold">
             <Cpu className="w-3.5 h-3.5" />
-            Corporate Structure & Vision
+            Corporate Structure
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#03153E] dark:text-white">
-            One Parent Group.{' '}
+            KRM Group &{' '}
             <span className="bg-gradient-to-r from-[#0055D4] to-[#38BDF8] bg-clip-text text-transparent">
-              Built for Multi-Venture Growth.
+              KRM Technologies.
             </span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300/90 leading-relaxed">
-            <strong>KRM Group</strong> serves as the strategic parent umbrella uniting our active
-            software engineering division—<strong>KRM Technologies</strong>—with our in-house
-            product studio and upcoming business ventures.
+            <strong>KRM Group</strong> is the parent organization behind{' '}
+            <strong>KRM Technologies</strong>—our dedicated software engineering division delivering
+            custom client websites, web applications, and mobile platforms.
           </p>
         </div>
 
@@ -110,60 +107,6 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Expanding & Future Ventures Grid */}
-        <div className="mt-8 grid md:grid-cols-3 gap-6">
-          {futureVentures.map((venture, idx) => {
-            const Icon = icons[idx % icons.length];
-            const isExpanding = venture.status === 'Expanding';
-
-            return (
-              <div
-                key={venture.id}
-                className="group rounded-2xl p-6 sm:p-7 bg-white dark:bg-[#08132B] border border-slate-200/80 dark:border-slate-800/90 hover:border-blue-500/50 dark:hover:border-blue-500/50 shadow-sm hover:shadow-xl hover:shadow-blue-950/5 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200/70 dark:border-blue-800/60 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-medium ${
-                        isExpanding
-                          ? 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20'
-                          : 'bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
-                      }`}
-                    >
-                      {venture.status}
-                    </span>
-                  </div>
-
-                  <div className="mt-5 text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                    {venture.badge}
-                  </div>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#03153E] dark:text-white">
-                    {venture.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {venture.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
-                  {venture.focusAreas.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
         </div>
 
         {/* Visual Parent Seal Bar */}

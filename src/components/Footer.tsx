@@ -17,8 +17,8 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
           <div className="md:col-span-5 space-y-5">
             <KrmLogo variant="group" theme={theme} markHeight="h-14 sm:h-16 lg:h-20" />
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
-              {SITE_CONFIG.tagline} Home to <strong>KRM Technologies</strong> and upcoming digital
-              ventures engineered for lasting impact.
+              {SITE_CONFIG.tagline} Home to <strong>KRM Technologies</strong>—delivering custom web
+              applications, mobile apps, and scalable software platforms.
             </p>
             <div className="pt-1 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-400">
               <span>Flagship Division:</span>
@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
               <li>
                 <a href="#ecosystem" className="hover:text-blue-600 dark:hover:text-sky-400">
-                  Group Ecosystem
+                  KRM Group
                 </a>
               </li>
               <li>
@@ -60,34 +60,34 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
             </ul>
           </div>
 
-          {/* Ecosystem Divisions */}
+          {/* Active Capabilities */}
           <div className="md:col-span-4 space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
-              KRM Group Divisions
+              KRM Technologies Focus
             </div>
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
               <li className="flex items-center justify-between">
-                <span>KRM Technologies</span>
+                <span>Custom Web Applications</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-sky-400">
-                  ACTIVE
+                  WEB
                 </span>
               </li>
               <li className="flex items-center justify-between">
-                <span>KRM Labs (Product Studio)</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                  IN-HOUSE
+                <span>Mobile App Development</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-sky-400">
+                  MOBILE
                 </span>
               </li>
               <li className="flex items-center justify-between">
-                <span>KRM Digital & Brand Studio</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                  ROADMAP
+                <span>Business & E-Commerce Sites</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-sky-400">
+                  CLIENT
                 </span>
               </li>
               <li className="flex items-center justify-between">
-                <span>KRM Next Ventures</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                  VISION
+                <span>SaaS & Cloud Engineering</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-sky-400">
+                  FULL-STACK
                 </span>
               </li>
             </ul>

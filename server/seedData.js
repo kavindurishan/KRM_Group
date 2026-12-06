@@ -16,54 +16,6 @@ export const SEED_VENTURES = [
     ],
     isFlagship: true,
   },
-  {
-    id: 'krm-labs',
-    order: 2,
-    name: 'KRM Labs',
-    badge: 'Product Studio',
-    status: 'Expanding',
-    tagline: 'In-House SaaS Products, Micro-Tools & Digital Platforms',
-    description:
-      'Our internal innovation incubator dedicated to conceiving, building, and launching proprietary web apps, developer tools, and consumer digital utilities owned and operated by KRM Group.',
-    focusAreas: [
-      'Proprietary SaaS Platforms',
-      'Productivity & FinTech Web Apps',
-      'AI-Assisted Workflow Utilities',
-    ],
-    isFlagship: false,
-  },
-  {
-    id: 'krm-digital',
-    order: 3,
-    name: 'KRM Digital & Brand Studio',
-    badge: 'Upcoming Division',
-    status: 'Future Roadmap',
-    tagline: 'UI/UX Systems, Digital Identity & Growth Engineering',
-    description:
-      'Bridging world-class visual design with conversion science—helping brands establish commanding digital identities, design systems, and high-converting product experiences.',
-    focusAreas: [
-      'Interactive Design Systems',
-      'Brand & Product Strategy',
-      'SEO & Performance Optimization',
-    ],
-    isFlagship: false,
-  },
-  {
-    id: 'krm-future-ventures',
-    order: 4,
-    name: 'KRM Next Ventures',
-    badge: 'Strategic Vision',
-    status: 'Future Roadmap',
-    tagline: 'Expanding Into New Commercial & Tech Horizons',
-    description:
-      'Built as a scalable holding umbrella, KRM Group is structured to launch and manage new technology-enabled businesses, digital commerce brands, and strategic partnerships in the years ahead.',
-    focusAreas: [
-      'Digital Commerce Ecosystems',
-      'Automation & Smart Solutions',
-      'Long-Term Venture Partnerships',
-    ],
-    isFlagship: false,
-  },
 ];
 
 export const SEED_PROJECTS = [
