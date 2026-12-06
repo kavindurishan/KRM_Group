@@ -1,0 +1,11 @@
+#!/bin/sh
+# Automatically push every new commit to GitHub origin
+if [ "$KRM_SKIP_HOOK_PUSH" = "1" ]; then
+  exit 0
+fi
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
+if [ -n "$BRANCH" ] && git remote get-url origin >/dev/null 2>&1; then
+  echo "[KRM Auto-Push] Pushing commit on '$BRANCH' to GitHub (origin)..."
+  git push -u origin "$BRANCH" || echo "[KRM Auto-Push] Warning: Push failed. Run 'npm run push' when online."
+fi

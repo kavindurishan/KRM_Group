@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <rect width="96" height="96" rx="22" fill="#030D24"/>
+  <defs>
+    <linearGradient id="favSlash" x1="15" y1="160" x2="205" y2="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1443B5"/>
+      <stop offset="48%" stop-color="#0A6CFF"/>
+      <stop offset="100%" stop-color="#2E8BFF"/>
+    </linearGradient>
+    <linearGradient id="favLeg" x1="145" y1="80" x2="245" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1443B5"/>
+      <stop offset="50%" stop-color="#0A6CFF"/>
+      <stop offset="100%" stop-color="#2E8BFF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8, 37.5) scale(0.1248)">
+    <path d="M0 0 H55.2 V59.5 L0 102.3 Z" fill="#F8FAFC"/>
+    <path d="M264.5 0 H385.7 A53.55 53.55 0 0 1 385.7 107.1 H321.8 L405 167.2 H320 L206 71 H379.3 A17.4 17.4 0 0 0 379.3 36.2 H216.2 Z" fill="#F8FAFC"/>
+    <path d="M454.2 46.8 L496.5 86.4 L595 0 H640.6 V167.2 H597 V53.3 L493.3 148.2 L438.8 95.5 A68.5 68.5 0 0 0 454.2 46.8 Z" fill="#F8FAFC"/>
+    <path d="M166.5 0 H240 L17.2 167.2 H0 V121.4 Z" fill="url(#favSlash)"/>
+    <path d="M166.5 71.2 L285 167.2 H182 L118 107.6 Z" fill="url(#favLeg)"/>
+    <path d="M583.1 87.2 V167.2 H496.5 Z" fill="#1A7BFF"/>
+  </g>
+</svg>
