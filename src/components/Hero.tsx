@@ -118,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
                       CORE ENGINE
                     </span>
                   </div>
-                  <div className="py-1.5 flex items-center justify-between gap-4">
+                  <div className="py-2 flex items-center justify-between gap-4">
                     <div>
                       <div className="font-display font-bold text-lg tracking-tight">
                         KRM Technologies
@@ -127,7 +127,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
                         Client Web Apps, Mobile Platforms & Custom Software
                       </p>
                     </div>
-                    <KrmLogo variant="mark" theme="dark" markHeight="h-9 sm:h-10" />
+                    <KrmLogo variant="technologies" theme="dark" markHeight="h-12 sm:h-14" />
                   </div>
                   <div className="mt-3 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-[11px]">
                     <div className="flex items-center gap-1.5 text-blue-100">
