@@ -49,12 +49,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
                 : 'h-12 sm:h-14 lg:h-16 transition-all duration-300'
             }
           />
-          <div className="hidden xl:flex flex-col border-l border-slate-300 dark:border-slate-700/80 pl-4">
+          <div className="hidden xl:flex items-center border-l border-slate-300 dark:border-slate-700/80 pl-4 py-1">
             <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold">
               Parent Holding
-            </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400">
-              KRM Technologies & Ventures
             </span>
           </div>
         </a>
