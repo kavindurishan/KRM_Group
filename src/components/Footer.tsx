@@ -14,8 +14,8 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-200/70 dark:border-slate-800/80">
           {/* Brand Column */}
-          <div className="md:col-span-5 space-y-4">
-            <KrmLogo variant="group" theme={theme} markHeight="h-10 sm:h-11" />
+          <div className="md:col-span-5 space-y-5">
+            <KrmLogo variant="group" theme={theme} markHeight="h-14 sm:h-16 lg:h-20" />
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
               {SITE_CONFIG.tagline} Home to <strong>KRM Technologies</strong> and upcoming digital
               ventures engineered for lasting impact.

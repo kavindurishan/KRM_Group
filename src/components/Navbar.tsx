@@ -29,19 +29,27 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-3 bg-white/85 dark:bg-[#030917]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-blue-900/30 shadow-lg shadow-slate-900/5 dark:shadow-black/30'
-          : 'py-5 bg-transparent'
+          ? 'py-2.5 bg-white/90 dark:bg-[#030917]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-blue-900/30 shadow-lg shadow-slate-900/5 dark:shadow-black/30'
+          : 'py-4 sm:py-5 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Lockup */}
+        {/* Prominent Brand Lockup */}
         <a
           href="#"
-          className="flex items-center gap-3.5 group focus:outline-none"
+          className="flex items-center gap-4 group focus:outline-none"
           aria-label="KRM Group Home"
         >
-          <KrmLogo variant="group" theme={theme} markHeight="h-9 sm:h-11" />
-          <div className="hidden xl:flex flex-col border-l border-slate-300 dark:border-slate-700/80 pl-3.5">
+          <KrmLogo
+            variant="group"
+            theme={theme}
+            markHeight={
+              scrolled
+                ? 'h-10 sm:h-12 transition-all duration-300'
+                : 'h-12 sm:h-14 lg:h-16 transition-all duration-300'
+            }
+          />
+          <div className="hidden xl:flex flex-col border-l border-slate-300 dark:border-slate-700/80 pl-4">
             <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold">
               Parent Holding
             </span>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
-  Award,
   CheckCircle2,
   ExternalLink,
   FolderGit2,
@@ -9,16 +8,19 @@ import {
   X,
 } from 'lucide-react';
 import { PORTFOLIO_PROJECTS, ProjectItem } from '../data/siteData';
+import { KrmLogo } from './KrmLogo';
 import { ProjectMockPreview } from './ProjectMockPreview';
 
 type FilterTab = 'All' | 'Client' | 'Personal' | 'Web App' | 'Mobile';
 
 interface PortfolioSectionProps {
   projects?: ProjectItem[];
+  theme?: 'dark' | 'light';
 }
 
 export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   projects = PORTFOLIO_PROJECTS,
+  theme = 'dark',
 }) => {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -102,8 +104,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   {/* Signature KRM Attribution Stamp */}
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-blue-600 dark:text-sky-400 font-medium">
-                    <Award className="w-3.5 h-3.5 shrink-0" />
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/60 text-[11px] font-mono text-blue-700 dark:text-sky-300 font-semibold">
+                    <KrmLogo variant="mark" theme={theme} markHeight="h-3" />
                     <span>{project.attribution}</span>
                   </div>
 
@@ -168,8 +170,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
             <div className="p-6 sm:p-8 space-y-6">
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-blue-600 dark:text-sky-400">
-                  <span>{selectedProject.attribution}</span>
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-blue-600 dark:text-sky-400">
+                  <KrmLogo variant="mark" theme={theme} markHeight="h-3.5" />
+                  <span className="font-semibold">{selectedProject.attribution}</span>
                   <span>•</span>
                   <span>{selectedProject.year}</span>
                 </div>

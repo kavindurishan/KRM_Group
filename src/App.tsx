@@ -63,7 +63,7 @@ export const App: React.FC = () => {
         <Hero theme={theme} />
         <GroupEcosystem theme={theme} ventures={ventures} />
         <ServicesSection />
-        <PortfolioSection projects={projects} />
+        <PortfolioSection projects={projects} theme={theme} />
         <ProcessAndStack />
         <ContactSection />
       </main>

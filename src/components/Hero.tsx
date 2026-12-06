@@ -17,7 +17,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ theme }) => {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
       {/* Ambient Background Architecture */}
       <div
         className={`absolute inset-0 pointer-events-none ${
@@ -84,19 +84,29 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
             </div>
           </div>
 
-          {/* Right Column: KRM Group Holding & Technologies Visual Command Card */}
+          {/* Right Column: KRM Group Flagship Brand Showcase & Command Card */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl p-6 sm:p-7 bg-white/90 dark:bg-[#071229]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-blue-900/50 shadow-2xl shadow-blue-950/10 dark:shadow-black/50">
-              {/* Top Parent Holding Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-slate-200/80 dark:border-slate-800/90">
-                <KrmLogo variant="group" theme={theme} markHeight="h-10 sm:h-11" />
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  ● ACTIVE ECOSYSTEM
-                </span>
+            {/* Ambient Brand Glow Behind Card */}
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-sky-500/15 to-transparent blur-2xl pointer-events-none" />
+
+            <div className="relative rounded-3xl p-6 sm:p-7 bg-white/95 dark:bg-[#071229]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-blue-800/60 shadow-2xl shadow-blue-950/15 dark:shadow-black/60">
+              {/* Prominent KRM Group Master Brand Stage */}
+              <div className="relative rounded-2xl px-6 py-7 sm:py-8 mb-5 bg-gradient-to-b from-slate-50/90 to-blue-50/50 dark:from-[#040D21] dark:to-[#081738] border border-slate-200/90 dark:border-blue-800/50 flex flex-col items-center justify-center text-center overflow-hidden">
+                <div className="absolute inset-x-10 -top-10 h-24 rounded-full bg-blue-500/15 dark:bg-blue-500/25 blur-2xl pointer-events-none" />
+                <div className="relative mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Official Parent Brand • Active Ecosystem
+                </div>
+                <KrmLogo
+                  variant="group"
+                  theme={theme}
+                  markHeight="h-20 sm:h-24 lg:h-28"
+                  className="relative drop-shadow-[0_10px_25px_rgba(10,124,255,0.18)]"
+                />
               </div>
 
               {/* Hierarchy Flow */}
-              <div className="mt-5 space-y-3.5">
+              <div className="space-y-3.5">
                 {/* Flagship Division Card */}
                 <div className="rounded-2xl p-4 bg-gradient-to-br from-[#041840] via-[#06245E] to-[#093B94] text-white border border-blue-400/25 shadow-lg">
                   <div className="flex items-center justify-between mb-2">
@@ -117,7 +127,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
                         Client Web Apps, Mobile Platforms & Custom Software
                       </p>
                     </div>
-                    <KrmLogo variant="mark" theme="dark" markHeight="h-7" />
+                    <KrmLogo variant="mark" theme="dark" markHeight="h-9 sm:h-10" />
                   </div>
                   <div className="mt-3 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-[11px]">
                     <div className="flex items-center gap-1.5 text-blue-100">

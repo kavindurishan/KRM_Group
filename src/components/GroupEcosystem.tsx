@@ -56,11 +56,11 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
                 </span>
               </div>
 
-              <div className="pt-1">
+              <div className="pt-2">
                 <KrmLogo
                   variant="technologies"
                   theme="dark"
-                  markHeight="h-12 sm:h-14"
+                  markHeight="h-16 sm:h-20 lg:h-24"
                 />
               </div>
 
@@ -167,9 +167,9 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
         </div>
 
         {/* Visual Parent Seal Bar */}
-        <div className="mt-8 rounded-2xl p-4 sm:px-6 bg-white/70 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <KrmLogo variant="mark" theme={theme} markHeight="h-5" />
+        <div className="mt-8 rounded-2xl p-5 sm:px-7 bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <KrmLogo variant="mark" theme={theme} markHeight="h-8 sm:h-9" />
             <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
               Every product and client platform is backed by <strong>KRM Group</strong> governance
               and engineering excellence.
