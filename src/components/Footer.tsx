@@ -96,13 +96,24 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
 
         {/* Bottom Copyright & Official Stamp */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <div>© {currentYear} KRM Group. All rights reserved.</div>
-          <div className="font-mono">
-            Designed & Engineered by{' '}
-            <span className="font-semibold text-[#03153E] dark:text-sky-400">
-              KRM Technologies
+          <div>© {currentYear} KRM Group. All Rights Reserved.</div>
+          <a
+            href="#"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/40 transition-colors"
+          >
+            <KrmLogo variant="mark" theme={theme} markHeight="h-3.5" />
+            <span>
+              Engineered by{' '}
+              <strong className="font-semibold text-[#03153E] dark:text-sky-400">
+                KRM Technologies
+              </strong>{' '}
+              <span className="text-slate-400 dark:text-slate-500">·</span> A{' '}
+              <strong className="font-semibold text-[#03153E] dark:text-slate-200">
+                KRM Group
+              </strong>{' '}
+              Company
             </span>
-          </div>
+          </a>
         </div>
       </div>
     </footer>
