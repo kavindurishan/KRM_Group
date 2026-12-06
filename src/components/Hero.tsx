@@ -144,43 +144,6 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
                     </div>
                   </div>
                 </div>
-
-                {/* Future & Parallel Group Pillars */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">
-                      In-House Studio
-                    </div>
-                    <div className="font-display font-bold text-sm text-[#03153E] dark:text-white mt-1">
-                      KRM Labs
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Proprietary digital products & micro-SaaS tools.
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-sky-400 font-semibold">
-                      Expanding Horizon
-                    </div>
-                    <div className="font-display font-bold text-sm text-[#03153E] dark:text-white mt-1">
-                      Future Ventures
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Upcoming commercial & tech initiatives under KRM.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Signature Footer Stamp Preview */}
-                <div className="rounded-xl px-4 py-2.5 bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/50 flex items-center justify-between text-xs">
-                  <span className="text-slate-600 dark:text-slate-400 font-mono">
-                    Official Build Seal:
-                  </span>
-                  <span className="font-semibold text-[#03153E] dark:text-blue-300">
-                    Developed by KRM Technologies
-                  </span>
-                </div>
               </div>
             </div>
           </div>
