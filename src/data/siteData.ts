@@ -64,10 +64,10 @@ export const SITE_CONFIG = {
   heroDescription:
     'KRM Group is a forward-looking digital parent group led by our flagship engineering arm, KRM Technologies. From bespoke client platforms to proprietary software products, every solution carries the KRM standard of precision, speed, and reliability.',
   contact: {
-    email: 'hello@krmgroup.lk', // <-- Replace with your real email
-    phone: '+94 77 000 0000',   // <-- Replace with your real phone number
-    whatsapp: '94770000000',    // <-- Replace with WhatsApp number (digits only, with country code)
-    location: 'Colombo, Sri Lanka • Serving Clients Globally',
+    email: 'krmgroup.sl@gmail.com',
+    phone: '077 827 7802',
+    whatsapp: '94778277802',
+    location: '166/5, Stanley Thilakaratna Mawatha, Nugegoda',
     availability: 'Available for Select Client Projects & Partnerships',
   },
   socials: {

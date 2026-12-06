@@ -20,9 +20,28 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
               {SITE_CONFIG.tagline} Home to <strong>KRM Technologies</strong>—delivering custom web
               applications, mobile apps, and scalable software platforms.
             </p>
-            <div className="pt-1 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-400">
-              <span>Flagship Division:</span>
-              <strong className="text-[#03153E] dark:text-sky-400">KRM Technologies</strong>
+            <div className="pt-1 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+              <div>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">Email:</span>{' '}
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-blue-600">
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </div>
+              <div>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">WhatsApp:</span>{' '}
+                <a
+                  href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-600"
+                >
+                  {SITE_CONFIG.contact.phone}
+                </a>
+              </div>
+              <div>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">Address:</span>{' '}
+                {SITE_CONFIG.contact.location}
+              </div>
             </div>
           </div>
 

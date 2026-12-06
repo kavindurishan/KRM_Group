@@ -138,7 +138,9 @@ export const ContactSection: React.FC = () => {
               </a>
 
               <a
-                href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}
+                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#08132B] border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-colors"
               >
                 <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -160,7 +162,7 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                    Base & Reach
+                    Office Address
                   </div>
                   <div className="text-sm font-semibold text-[#03153E] dark:text-white">
                     {SITE_CONFIG.contact.location}
