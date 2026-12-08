@@ -3,9 +3,8 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  Code2,
-  Layers,
-  Smartphone,
+  Globe,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
@@ -29,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Executive Pitch */}
+          {/* Left Column: KRM Group of Companies Executive Pitch */}
           <div className="lg:col-span-7 space-y-7">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 text-xs font-mono tracking-wider">
               <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
@@ -60,81 +59,74 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               </a>
             </div>
 
-            {/* Trust Pillars */}
+            {/* Private Group Pillars */}
             <div className="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                Client & Proprietary Products
+                Privately Owned &amp; Operated
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                Web & Mobile Engineering
+                Multi-Sector Strategic Vision
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                Scalable Group Architecture
+                100% KRM Quality Standard
               </span>
             </div>
           </div>
 
-          {/* Right Column: KRM Group Flagship Brand Showcase & Command Card */}
+          {/* Right Column: KRM Group of Companies Master Holding Card */}
           <div className="lg:col-span-5 relative">
             {/* Ambient Brand Glow Behind Card */}
             <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-sky-500/15 to-transparent blur-2xl pointer-events-none" />
 
             <div className="relative rounded-3xl p-6 sm:p-7 bg-white/95 dark:bg-[#071229]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-blue-800/60 shadow-2xl shadow-blue-950/15 dark:shadow-black/60">
               {/* Prominent KRM Group Master Brand Stage */}
-              <div className="relative rounded-2xl px-6 py-7 sm:py-8 mb-5 bg-gradient-to-b from-slate-50/90 to-blue-50/50 dark:from-[#040D21] dark:to-[#081738] border border-slate-200/90 dark:border-blue-800/50 flex flex-col items-center justify-center text-center overflow-hidden">
+              <div className="relative rounded-2xl px-6 py-8 sm:py-10 mb-5 bg-gradient-to-b from-slate-50/90 to-blue-50/50 dark:from-[#040D21] dark:to-[#081738] border border-slate-200/90 dark:border-blue-800/50 flex flex-col items-center justify-center text-center overflow-hidden">
                 <div className="absolute inset-x-10 -top-10 h-24 rounded-full bg-blue-500/15 dark:bg-blue-500/25 blur-2xl pointer-events-none" />
-                <div className="relative mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                <div className="relative mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Official Parent Brand • Active Ecosystem
+                  Privately Held • Group of Companies
                 </div>
                 <KrmLogo
                   variant="group"
                   theme={theme}
-                  markHeight="h-20 sm:h-24 lg:h-28"
+                  markHeight="h-22 sm:h-26 lg:h-30"
                   className="relative drop-shadow-[0_10px_25px_rgba(10,124,255,0.18)]"
                 />
               </div>
 
-              {/* Hierarchy Flow */}
-              <div className="space-y-3.5">
-                {/* Flagship Division Card */}
-                <div className="rounded-2xl p-4 bg-gradient-to-br from-[#041840] via-[#06245E] to-[#093B94] text-white border border-blue-400/25 shadow-lg">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Flagship Tech Arm
-                    </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-blue-100">
-                      CORE ENGINE
-                    </span>
+              {/* Private Holding Vision Card (Purely KRM Group) */}
+              <div className="rounded-2xl p-5 bg-gradient-to-br from-[#041840] via-[#06245E] to-[#093B94] text-white border border-blue-400/25 shadow-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Private Enterprise Group
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-blue-100">
+                    PRIVATE HOLDING
+                  </span>
+                </div>
+                <div className="font-display font-bold text-lg tracking-tight">
+                  KRM Group of Companies
+                </div>
+                <p className="text-xs text-blue-100/85 mt-1 leading-relaxed">
+                  Independent private ownership, unified leadership, and long-term operational
+                  direction empowering every business across the KRM Group umbrella.
+                </p>
+                <div className="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-[11px]">
+                  <div className="flex items-center gap-1.5 text-blue-100">
+                    <Building2 className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <span>Private</span>
                   </div>
-                  <div className="py-2 flex items-center justify-between gap-4">
-                    <div>
-                      <div className="font-display font-bold text-lg tracking-tight">
-                        KRM Technologies
-                      </div>
-                      <p className="text-xs text-blue-100/80 mt-0.5">
-                        Client Web Apps, Mobile Platforms & Custom Software
-                      </p>
-                    </div>
-                    <KrmLogo variant="technologies" theme="dark" markHeight="h-12 sm:h-14" />
+                  <div className="flex items-center gap-1.5 text-blue-100">
+                    <ShieldCheck className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <span>Excellence</span>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-[11px]">
-                    <div className="flex items-center gap-1.5 text-blue-100">
-                      <Code2 className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-                      <span>Web Apps</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-blue-100">
-                      <Smartphone className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-                      <span>Mobile</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-blue-100">
-                      <Layers className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-                      <span>Websites</span>
-                    </div>
+                  <div className="flex items-center gap-1.5 text-blue-100">
+                    <Globe className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <span>Growth</span>
                   </div>
                 </div>
               </div>

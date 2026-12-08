@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 
 interface KrmLogoProps {
-  variant?: 'group' | 'technologies' | 'mark';
+  variant?: 'group' | 'technologies' | 'express' | 'mark';
   theme?: 'dark' | 'light';
   className?: string;
   markHeight?: string;
@@ -43,6 +43,16 @@ export const KrmLogo: React.FC<KrmLogoProps> = ({
   const isDark = theme === 'dark';
   const primaryColor = isDark ? '#F8FAFC' : '#001441';
   const triangleColor = isDark ? '#1A7BFF' : '#006AFE';
+
+  if (variant === 'express') {
+    return (
+      <img
+        src={isDark ? '/logos/krm-express-dark.png' : '/logos/krm-express-light.png'}
+        alt="KRM Express"
+        className={`${markHeight} w-auto shrink-0 select-none block object-contain ${className}`}
+      />
+    );
+  }
 
   const viewBox = variant === 'mark' ? '0 0 641 168' : '0 0 641 240';
   const ariaLabel =

@@ -36,10 +36,11 @@ export interface VentureItem {
   id: string;
   name: string;
   badge: string;
-  status: 'Active Flagship' | 'Expanding' | 'Future Roadmap';
+  status: 'Active Flagship' | 'Coming Soon' | 'Expanding' | 'Future Roadmap';
   tagline: string;
   description: string;
   focusAreas: string[];
+  logoVariant?: 'technologies' | 'express';
   isFlagship?: boolean;
 }
 
@@ -54,21 +55,21 @@ export interface ServiceItem {
 export const SITE_CONFIG = {
   parentBrand: 'KRM Group',
   techDivision: 'KRM Technologies',
-  tagline: 'Engineering Digital Products & Ventures Built to Scale.',
-  heroBadge: 'KRM GROUP • PARENT HOLDING & TECHNOLOGY ECOSYSTEM',
+  tagline: 'A Privately Owned Group of Companies Built on Vision, Trust & Excellence.',
+  heroBadge: 'KRM GROUP OF COMPANIES • PRIVATE PARENT HOLDING',
   heroHeadline: {
-    prefix: 'Building High-Impact',
-    highlight: 'Web & Mobile Platforms',
-    suffix: 'Under One Vision.',
+    prefix: 'Uniting Visionary',
+    highlight: 'Companies & Ventures',
+    suffix: 'Under One Group.',
   },
   heroDescription:
-    'KRM Group is a forward-looking digital parent group led by our flagship engineering arm, KRM Technologies. From bespoke client platforms to proprietary software products, every solution carries the KRM standard of precision, speed, and reliability.',
+    'KRM Group of Companies is a privately owned parent organization dedicated to building, leading, and scaling impactful businesses across strategic industries. Guided by unified private leadership, operational discipline, and long-term vision, every KRM venture is built for lasting trust and excellence.',
   contact: {
     email: 'krmgroup.sl@gmail.com',
     phone: '077 827 7802',
     whatsapp: '94778277802',
     location: '166/5, Stanley Thilakaratna Mawatha, Nugegoda',
-    availability: 'Available for Select Client Projects & Partnerships',
+    availability: 'Open for Business Partnerships & Client Inquiries',
   },
   socials: {
     github: 'https://github.com/',
@@ -77,10 +78,10 @@ export const SITE_CONFIG = {
     instagram: 'https://instagram.com/',
   },
   stats: [
-    { value: '6+', label: 'Live Platforms Shipped', detail: 'Client & Proprietary Sites' },
-    { value: '100%', label: 'Custom Engineered', detail: 'Zero Bloated Templates' },
-    { value: 'Web & Mobile', label: 'Full-Stack Capability', detail: 'End-to-End Architecture' },
-    { value: '99.9%', label: 'Performance & Uptime', detail: 'Modern Cloud Deployment' },
+    { value: 'Multi-Sector', label: 'Enterprise Vision', detail: 'Diversified Business Presence' },
+    { value: '100%', label: 'Privately Owned', detail: 'Independent Vision & Leadership' },
+    { value: 'Sri Lanka', label: 'Corporate Headquarters', detail: 'Nugegoda, Colombo' },
+    { value: 'Long-Term', label: 'Sustainable Growth', detail: 'Active & Upcoming Ventures' },
   ],
 };
 
@@ -88,18 +89,36 @@ export const KRM_VENTURES: VentureItem[] = [
   {
     id: 'krm-technologies',
     name: 'KRM Technologies',
-    badge: 'Flagship Division',
+    badge: 'Technology & Software Division',
     status: 'Active Flagship',
     tagline: 'Custom Software, Web Applications & Mobile Engineering',
     description:
-      'The core software engineering powerhouse under KRM Group. We partner with businesses and founders to architect, build, and ship production-grade web applications, corporate sites, and mobile applications.',
+      'The active software engineering division under KRM Group. We partner with businesses and organizations to architect, build, and ship production-grade web applications, corporate websites, and mobile applications.',
     focusAreas: [
       'Client Web Applications & Portals',
       'Mobile Application Development',
       'Enterprise Websites & E-Commerce',
       'API & Cloud Infrastructure',
     ],
+    logoVariant: 'technologies',
     isFlagship: true,
+  },
+  {
+    id: 'krm-express',
+    name: 'KRM Express',
+    badge: 'Passenger & Bus Transport Division',
+    status: 'Coming Soon',
+    tagline: 'Modern Passenger & Intercity Bus Transport System',
+    description:
+      'An upcoming bus and passenger transport venture under KRM Group. Currently in pre-launch preparation—not yet started in operation—KRM Express is being developed to deliver safe, punctual, and comfortable road travel experiences.',
+    focusAreas: [
+      'Safe & Comfortable Passenger Bus Fleet',
+      'Punctual Intercity & Route Scheduling',
+      'Modern Passenger Convenience & Ticketing',
+      'Backed by KRM Group Service Standards',
+    ],
+    logoVariant: 'express',
+    isFlagship: false,
   },
 ];
 

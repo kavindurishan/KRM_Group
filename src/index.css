@@ -45,6 +45,10 @@
   .font-mono {
     font-family: var(--font-mono);
   }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
 }
 
 /* Subtle architectural grid patterns for Light & Dark modes */

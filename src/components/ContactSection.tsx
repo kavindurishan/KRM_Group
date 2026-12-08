@@ -25,10 +25,11 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' 
 );
 
 const PROJECT_TYPES = [
+  'KRM Group Corporate Inquiry',
   'Client Web Application',
   'Mobile Application',
   'Business / E-Commerce Website',
-  'KRM Group Partnership',
+  'KRM Express (Upcoming Transport)',
 ];
 
 export const ContactSection: React.FC = () => {

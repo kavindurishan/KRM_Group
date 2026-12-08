@@ -3,18 +3,37 @@ export const SEED_VENTURES = [
     id: 'krm-technologies',
     order: 1,
     name: 'KRM Technologies',
-    badge: 'Flagship Division',
+    badge: 'Technology & Software Division',
     status: 'Active Flagship',
     tagline: 'Custom Software, Web Applications & Mobile Engineering',
     description:
-      'The core software engineering powerhouse under KRM Group. We partner with businesses and founders to architect, build, and ship production-grade web applications, corporate sites, and mobile applications.',
+      'The active software engineering division under KRM Group. We partner with businesses and organizations to architect, build, and ship production-grade web applications, corporate websites, and mobile applications.',
     focusAreas: [
       'Client Web Applications & Portals',
       'Mobile Application Development',
       'Enterprise Websites & E-Commerce',
       'API & Cloud Infrastructure',
     ],
+    logoVariant: 'technologies',
     isFlagship: true,
+  },
+  {
+    id: 'krm-express',
+    order: 2,
+    name: 'KRM Express',
+    badge: 'Passenger & Bus Transport Division',
+    status: 'Coming Soon',
+    tagline: 'Modern Passenger & Intercity Bus Transport System',
+    description:
+      'An upcoming bus and passenger transport venture under KRM Group. Currently in pre-launch preparation—not yet started in operation—KRM Express is being developed to deliver safe, punctual, and comfortable road travel experiences.',
+    focusAreas: [
+      'Safe & Comfortable Passenger Bus Fleet',
+      'Punctual Intercity & Route Scheduling',
+      'Modern Passenger Convenience & Ticketing',
+      'Backed by KRM Group Service Standards',
+    ],
+    logoVariant: 'express',
+    isFlagship: false,
   },
 ];
 
@@ -265,19 +284,32 @@ export async function ensureInitialSeed({ projects, ventures, inquiries }) {
         }))
       );
     } else {
-      await ventures.updateOne(
-        {
-          id: 'krm-technologies',
-          focusAreas: 'iOS & Android Mobile Apps',
-        },
-        {
-          $set: {
-            description: SEED_VENTURES[0].description,
-            'focusAreas.$': 'Mobile Application Development',
-            updatedAt: now,
+      await Promise.all([
+        ventures.updateOne(
+          {
+            id: 'krm-technologies',
+            focusAreas: 'iOS & Android Mobile Apps',
           },
-        }
-      );
+          {
+            $set: {
+              description: SEED_VENTURES[0].description,
+              'focusAreas.$': 'Mobile Application Development',
+              updatedAt: now,
+            },
+          }
+        ),
+        ventures.updateOne(
+          { id: 'krm-express' },
+          {
+            $setOnInsert: {
+              ...SEED_VENTURES[1],
+              createdAt: now,
+              updatedAt: now,
+            },
+          },
+          { upsert: true }
+        ),
+      ]);
     }
   })().catch((err) => {
     seedPromise = null;

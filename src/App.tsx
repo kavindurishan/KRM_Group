@@ -12,7 +12,7 @@ import { KRM_VENTURES, PORTFOLIO_PROJECTS, ProjectItem, VentureItem } from './da
 import { fetchSiteContent } from './services/api';
 
 function sanitizeVentures(items: VentureItem[]): VentureItem[] {
-  return items.map((v) => ({
+  const cleaned = items.map((v) => ({
     ...v,
     description: v.description.replace(
       'architect, design, and ship production-grade web applications, corporate sites, and cross-platform mobile apps',
@@ -21,9 +21,19 @@ function sanitizeVentures(items: VentureItem[]): VentureItem[] {
     focusAreas: v.focusAreas
       .filter((area) => !/ui\/ux|mvp|saas/i.test(area))
       .map((area) =>
-        /ios|android/i.test(area) ? 'Mobile Application Development' : area
+        /ios|android/i.test(area)
+          ? 'Mobile Application Development'
+          : area.replace(/Service Governance/gi, 'Service Standards')
       ),
   }));
+
+  for (const staticVenture of KRM_VENTURES) {
+    if (!cleaned.some((v) => v.id === staticVenture.id)) {
+      cleaned.push(staticVenture);
+    }
+  }
+
+  return cleaned;
 }
 
 function sanitizeProjects(items: ProjectItem[]): ProjectItem[] {
