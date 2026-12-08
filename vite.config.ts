@@ -22,6 +22,42 @@ function krmMongoApiPlugin(): Plugin {
   };
 }
 
+function resolveSiteOrigin(): string {
+  const env =
+    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+
+  const explicit = env.VITE_SITE_URL?.trim();
+  if (explicit) {
+    const withProtocol = /^https?:\/\//i.test(explicit) ? explicit : `https://${explicit}`;
+    return withProtocol.replace(/\/+$/, '');
+  }
+
+  const vercelHost =
+    env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_BRANCH_URL || env.VERCEL_URL;
+
+  if (vercelHost?.trim()) {
+    return `https://${vercelHost.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')}`;
+  }
+
+  return '';
+}
+
+function krmSocialMetaPlugin(): Plugin {
+  return {
+    name: 'krm-social-meta',
+    transformIndexHtml(html) {
+      const siteUrl = resolveSiteOrigin();
+      const ogUrlTags = siteUrl
+        ? `<meta property="og:url" content="${siteUrl}/" />\n    <link rel="canonical" href="${siteUrl}/" />`
+        : '';
+
+      return html
+        .replace('<!-- __OG_URL_META__ -->', ogUrlTags)
+        .replaceAll('__SITE_URL__', siteUrl);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), krmMongoApiPlugin()],
+  plugins: [react(), tailwindcss(), krmSocialMetaPlugin(), krmMongoApiPlugin()],
 });

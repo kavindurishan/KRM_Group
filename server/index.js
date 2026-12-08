@@ -13,10 +13,23 @@ const port = Number(process.env.PORT || 5000);
 
 // Serve built Vite frontend in production when dist/ exists
 if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
+  const indexHtmlPath = path.join(distPath, 'index.html');
+  const rawIndexHtml = fs.existsSync(indexHtmlPath)
+    ? fs.readFileSync(indexHtmlPath, 'utf8')
+    : null;
+
+  app.use(express.static(distPath, { index: false }));
   app.use((req, res, next) => {
-    if (req.method === 'GET' && !req.path.startsWith('/api')) {
-      res.sendFile(path.join(distPath, 'index.html'));
+    if (req.method === 'GET' && !req.path.startsWith('/api') && rawIndexHtml) {
+      const protoHeader = req.headers['x-forwarded-proto'];
+      const proto = Array.isArray(protoHeader)
+        ? protoHeader[0]
+        : (protoHeader || req.protocol || 'https').split(',')[0].trim();
+      const host = req.get('host');
+      const html = host
+        ? rawIndexHtml.replaceAll('content="/og-image.png"', `content="${proto}://${host}/og-image.png"`)
+        : rawIndexHtml;
+      res.type('html').send(html);
       return;
     }
     next();
