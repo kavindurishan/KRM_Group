@@ -1,10 +1,11 @@
 import React from 'react';
 import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { SITE_CONFIG, SiteSettings } from '../data/siteData';
 import { KrmLogo } from './KrmLogo';
 
 interface FooterProps {
   theme?: 'dark' | 'light';
+  siteConfig?: SiteSettings;
 }
 
 const FacebookIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -69,7 +70,7 @@ const BOTTOM_STRIP_LINKS = [
   { label: 'Engineering Standards', href: '#process' },
 ];
 
-export const Footer: React.FC<FooterProps> = () => {
+export const Footer: React.FC<FooterProps> = ({ siteConfig = SITE_CONFIG }) => {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -158,7 +159,7 @@ export const Footer: React.FC<FooterProps> = () => {
             </p>
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href={SITE_CONFIG.socials.facebook}
+                href={siteConfig.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="KRM Group Facebook"
@@ -167,7 +168,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 <FacebookIcon className="w-4 h-4" />
               </a>
               <a
-                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
+                href={`https://wa.me/${siteConfig.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="KRM Group WhatsApp"
@@ -176,7 +177,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
-                href={SITE_CONFIG.socials.linkedin}
+                href={siteConfig.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="KRM Group LinkedIn"
@@ -200,7 +201,7 @@ export const Footer: React.FC<FooterProps> = () => {
             <div className="space-y-2.5 pt-0.5">
               {/* Card 1: General Hotline */}
               <a
-                href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}
+                href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#0D1322] border border-slate-800/90 hover:border-slate-700 transition-colors group"
               >
                 <span className="w-8 h-8 rounded-full border border-slate-600/80 group-hover:border-[#38BDF8] text-white flex items-center justify-center shrink-0 transition-colors">
@@ -211,14 +212,14 @@ export const Footer: React.FC<FooterProps> = () => {
                     General Hotline
                   </div>
                   <div className="text-xs font-mono font-bold text-[#38BDF8] tracking-wide">
-                    {SITE_CONFIG.contact.phone}
+                    {siteConfig.contact.phone}
                   </div>
                 </div>
               </a>
 
               {/* Card 2: WhatsApp Direct Desk */}
               <a
-                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
+                href={`https://wa.me/${siteConfig.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#0D1322] border border-slate-800/90 hover:border-[#25D366]/40 transition-colors group"
@@ -231,14 +232,14 @@ export const Footer: React.FC<FooterProps> = () => {
                     WhatsApp Direct Desk
                   </div>
                   <div className="text-xs font-mono font-bold text-[#34D399] tracking-wide">
-                    +{SITE_CONFIG.contact.whatsapp}
+                    +{siteConfig.contact.whatsapp}
                   </div>
                 </div>
               </a>
 
               {/* Card 3: Corporate Email */}
               <a
-                href={`mailto:${SITE_CONFIG.contact.email}`}
+                href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#0D1322] border border-slate-800/90 hover:border-slate-700 transition-colors group"
               >
                 <span className="w-8 h-8 rounded-full border border-slate-600/80 group-hover:border-[#38BDF8] text-white flex items-center justify-center shrink-0 transition-colors">
@@ -249,7 +250,7 @@ export const Footer: React.FC<FooterProps> = () => {
                     Corporate Email
                   </div>
                   <div className="text-xs font-mono text-slate-200 truncate">
-                    {SITE_CONFIG.contact.email}
+                    {siteConfig.contact.email}
                   </div>
                 </div>
               </a>
@@ -264,7 +265,7 @@ export const Footer: React.FC<FooterProps> = () => {
                     Head Office
                   </div>
                   <div className="text-[11px] text-slate-200 leading-snug">
-                    {SITE_CONFIG.contact.location}
+                    {siteConfig.contact.location}
                   </div>
                 </div>
               </div>

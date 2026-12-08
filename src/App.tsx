@@ -8,67 +8,81 @@ import { ProcessAndStack } from './components/ProcessAndStack';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { KrmIntroSplash } from './components/KrmIntroSplash';
-import { KRM_VENTURES, PORTFOLIO_PROJECTS, ProjectItem, VentureItem } from './data/siteData';
+import { AdminApp } from './admin/AdminApp';
+import {
+  KRM_SERVICES,
+  KRM_VENTURES,
+  PORTFOLIO_PROJECTS,
+  ProjectItem,
+  ServiceItem,
+  SITE_CONFIG,
+  SiteSettings,
+  VentureItem,
+} from './data/siteData';
 import { fetchSiteContent } from './services/api';
 
-function sanitizeVentures(items: VentureItem[]): VentureItem[] {
-  const cleaned = items.map((v) => ({
-    ...v,
-    description: v.description.replace(
-      'architect, design, and ship production-grade web applications, corporate sites, and cross-platform mobile apps',
-      'architect, build, and ship production-grade web applications, corporate sites, and mobile applications'
-    ),
-    focusAreas: v.focusAreas
-      .filter((area) => !/ui\/ux|mvp|saas/i.test(area))
-      .map((area) =>
-        /ios|android/i.test(area)
-          ? 'Mobile Application Development'
-          : area.replace(/Service Governance/gi, 'Service Standards')
-      ),
-  }));
-
-  for (const staticVenture of KRM_VENTURES) {
-    if (!cleaned.some((v) => v.id === staticVenture.id)) {
-      cleaned.push(staticVenture);
-    }
-  }
-
-  return cleaned;
-}
-
-function sanitizeProjects(items: ProjectItem[]): ProjectItem[] {
-  return items.map((p) => ({
-    ...p,
-    subtitle: p.subtitle.replace(/\bSaaS\s+/gi, ''),
-    description: p.description.replace(/UI token generation/gi, 'schema validation'),
-    highlights: p.highlights.map((h) =>
-      h
-        .replace(/mobile UI/gi, 'mobile application')
-        .replace(/ready for public SaaS expansion/gi, 'built for team-wide scalability')
-    ),
-  }));
+function isAdminPath(pathname: string): boolean {
+  return pathname === '/admin' || pathname.startsWith('/admin/');
 }
 
 export const App: React.FC = () => {
+  const [adminRoute, setAdminRoute] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? isAdminPath(window.location.pathname) : false
+  );
   const [projects, setProjects] = useState<ProjectItem[]>(PORTFOLIO_PROJECTS);
   const [ventures, setVentures] = useState<VentureItem[]>(KRM_VENTURES);
+  const [services, setServices] = useState<ServiceItem[]>(KRM_SERVICES);
+  const [siteConfig, setSiteConfig] = useState<SiteSettings>(SITE_CONFIG);
 
   useEffect(() => {
     document.documentElement.classList.remove('dark');
     localStorage.removeItem('krm-theme');
+
+    const handlePopState = () => {
+      setAdminRoute(isAdminPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
+    if (adminRoute) return;
+
     let cancelled = false;
 
     fetchSiteContent()
       .then((data) => {
         if (cancelled) return;
-        if (Array.isArray(data.projects) && data.projects.length > 0) {
-          setProjects(sanitizeProjects(data.projects));
+        if (Array.isArray(data.projects)) {
+          setProjects(data.projects);
         }
         if (Array.isArray(data.ventures) && data.ventures.length > 0) {
-          setVentures(sanitizeVentures(data.ventures));
+          setVentures(data.ventures);
+        }
+        if (Array.isArray(data.services) && data.services.length > 0) {
+          setServices(data.services);
+        }
+        if (data.settings) {
+          setSiteConfig({
+            ...SITE_CONFIG,
+            ...data.settings,
+            heroHeadline: {
+              ...SITE_CONFIG.heroHeadline,
+              ...(data.settings.heroHeadline || {}),
+            },
+            contact: {
+              ...SITE_CONFIG.contact,
+              ...(data.settings.contact || {}),
+            },
+            socials: {
+              ...SITE_CONFIG.socials,
+              ...(data.settings.socials || {}),
+            },
+            stats:
+              Array.isArray(data.settings.stats) && data.settings.stats.length > 0
+                ? data.settings.stats
+                : SITE_CONFIG.stats,
+          });
         }
       })
       .catch(() => {
@@ -78,21 +92,32 @@ export const App: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [adminRoute]);
+
+  if (adminRoute) {
+    return (
+      <AdminApp
+        onExitToSite={() => {
+          window.history.pushState({}, '', '/');
+          setAdminRoute(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <KrmIntroSplash />
       <Navbar />
       <main>
-        <Hero theme="light" />
+        <Hero theme="light" siteConfig={siteConfig} />
         <GroupEcosystem theme="light" ventures={ventures} />
-        <ServicesSection />
+        <ServicesSection services={services} />
         <PortfolioSection projects={projects} theme="light" />
         <ProcessAndStack />
-        <ContactSection />
+        <ContactSection siteConfig={siteConfig} />
       </main>
-      <Footer theme="light" />
+      <Footer theme="light" siteConfig={siteConfig} />
     </div>
   );
 };

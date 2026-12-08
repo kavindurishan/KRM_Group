@@ -3,21 +3,30 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 function krmMongoApiPlugin(): Plugin {
+  const attachApi = async (middlewares: {
+    use: (fn: (req: unknown, res: unknown, next: () => void) => void) => void;
+  }) => {
+    // @ts-expect-error -- server/app.js is plain ESM JavaScript
+    const { createApiApp } = await import('./server/app.js');
+    const apiApp = createApiApp();
+
+    middlewares.use((req, res, next) => {
+      const url = (req as { url?: string }).url;
+      if (url?.startsWith('/api')) {
+        apiApp(req, res, next);
+        return;
+      }
+      next();
+    });
+  };
+
   return {
     name: 'krm-mongo-api',
     async configureServer(server) {
-      // @ts-expect-error -- server/app.js is plain ESM JavaScript
-      const { createApiApp } = await import('./server/app.js');
-      const apiApp = createApiApp();
-
-      server.middlewares.use((req, res, next) => {
-        const url = (req as { url?: string }).url;
-        if (url?.startsWith('/api')) {
-          apiApp(req, res, next);
-          return;
-        }
-        next();
-      });
+      await attachApi(server.middlewares);
+    },
+    async configurePreviewServer(server) {
+      await attachApi(server.middlewares);
     },
   };
 }

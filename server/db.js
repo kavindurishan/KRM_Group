@@ -1,14 +1,11 @@
 import 'dotenv/config';
 import dns from 'node:dns';
 import { MongoClient } from 'mongodb';
+import { getLocalCollections } from './localStore.js';
 
 const DEFAULT_DB_NAME = 'krm_group';
+const MONGO_RETRY_COOLDOWN_MS = 60_000;
 
-/**
- * On Windows, Node's c-ares resolver can default to ['127.0.0.1'], causing
- * mongodb+srv:// SRV lookups to fail with querySrv ECONNREFUSED.
- * When only loopback resolvers are present, fall back to reliable public DNS.
- */
 function ensureWorkingSrvDns(forcePublicDns = false) {
   try {
     const current = dns.getServers();
@@ -24,18 +21,13 @@ function ensureWorkingSrvDns(forcePublicDns = false) {
   }
 }
 
-export function getMongoUri() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    throw new Error(
-      'Missing MONGODB_URI environment variable. Add it to your .env file or hosting provider settings.'
-    );
+export function getConfiguredMongoUri() {
+  if (String(process.env.USE_LOCAL_STORAGE || '').toLowerCase() === 'true') {
+    return null;
   }
-  if (uri.includes('<db_username>') || uri.includes('<db_password>')) {
-    throw new Error(
-      'MONGODB_URI still contains <db_username> or <db_password> placeholders. Replace them with real credentials.'
-    );
-  }
+  const uri = process.env.MONGODB_URI?.trim();
+  if (!uri) return null;
+  if (uri.includes('<db_username>') || uri.includes('<db_password>')) return null;
   return uri;
 }
 
@@ -45,60 +37,104 @@ export function getDbName() {
 
 async function createConnectedClient(uri) {
   ensureWorkingSrvDns(false);
-  const client = new MongoClient(uri, {
-    serverSelectionTimeoutMS: 10000,
-    connectTimeoutMS: 10000,
-  });
+  const opts = {
+    serverSelectionTimeoutMS: 3500,
+    connectTimeoutMS: 3500,
+  };
+  const client = new MongoClient(uri, opts);
 
   try {
-    return await client.connect();
+    const connected = await client.connect();
+    await connected.db(getDbName()).command({ ping: 1 });
+    return connected;
   } catch (err) {
     await client.close().catch(() => {});
     if (err && typeof err === 'object' && err.syscall === 'querySrv') {
       ensureWorkingSrvDns(true);
-      const retryClient = new MongoClient(uri, {
-        serverSelectionTimeoutMS: 10000,
-        connectTimeoutMS: 10000,
-      });
-      return retryClient.connect();
+      const retryClient = new MongoClient(uri, opts);
+      try {
+        const connected = await retryClient.connect();
+        await connected.db(getDbName()).command({ ping: 1 });
+        return connected;
+      } catch (retryErr) {
+        await retryClient.close().catch(() => {});
+        throw retryErr;
+      }
     }
     throw err;
   }
 }
 
-/**
- * Reuse a single MongoClient promise across hot-reloads and serverless invocations.
- */
 export async function getMongoClient() {
+  const uri = getConfiguredMongoUri();
+  if (!uri) {
+    throw new Error('MongoDB URI not configured (using local storage).');
+  }
+
   if (!globalThis.__krmMongoClientPromise) {
-    const uri = getMongoUri();
-    globalThis.__krmMongoClientPromise = createConnectedClient(uri).catch((err) => {
+    const connectWithHardTimeout = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        reject(new Error('MongoDB connection timed out after 3.5s'));
+      }, 3500);
+
+      createConnectedClient(uri).then(
+        (client) => {
+          clearTimeout(timer);
+          resolve(client);
+        },
+        (err) => {
+          clearTimeout(timer);
+          reject(err);
+        }
+      );
+    });
+
+    globalThis.__krmMongoClientPromise = connectWithHardTimeout.catch((err) => {
       globalThis.__krmMongoClientPromise = undefined;
+      globalThis.__krmMongoLastFailAt = Date.now();
       throw err;
     });
   }
   return globalThis.__krmMongoClientPromise;
 }
 
-export async function getDb() {
-  const client = await getMongoClient();
-  return client.db(getDbName());
-}
-
 export async function getCollections() {
-  const db = await getDb();
-  return {
-    db,
-    projects: db.collection('projects'),
-    ventures: db.collection('ventures'),
-    inquiries: db.collection('inquiries'),
-  };
+  const uri = getConfiguredMongoUri();
+  if (!uri) {
+    return getLocalCollections();
+  }
+
+  const lastFail = globalThis.__krmMongoLastFailAt || 0;
+  if (!globalThis.__krmMongoClientPromise && Date.now() - lastFail < MONGO_RETRY_COOLDOWN_MS) {
+    return getLocalCollections();
+  }
+
+  try {
+    const client = await getMongoClient();
+    const db = client.db(getDbName());
+    return {
+      storageMode: 'mongodb',
+      db,
+      projects: db.collection('projects'),
+      ventures: db.collection('ventures'),
+      services: db.collection('services'),
+      settings: db.collection('settings'),
+      inquiries: db.collection('inquiries'),
+      admins: db.collection('admins'),
+    };
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    console.warn(`[KRM Storage] MongoDB unavailable (${reason}). Falling back to local file storage.`);
+    return getLocalCollections();
+  }
 }
 
 export async function closeDb() {
   if (globalThis.__krmMongoClientPromise) {
-    const client = await globalThis.__krmMongoClientPromise;
-    await client.close();
+    const client = await globalThis.__krmMongoClientPromise.catch(() => null);
+    if (client) {
+      await client.close().catch(() => {});
+    }
     globalThis.__krmMongoClientPromise = undefined;
   }
 }

@@ -46,13 +46,64 @@ export interface VentureItem {
 
 export interface ServiceItem {
   id: string;
+  order?: number;
   iconName: 'Globe' | 'Smartphone' | 'Layers' | 'ShieldCheck';
   title: string;
   description: string;
   deliverables: string[];
 }
 
-export const SITE_CONFIG = {
+export interface SiteStatItem {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface SiteSettings {
+  id?: string;
+  parentBrand: string;
+  techDivision: string;
+  tagline: string;
+  heroBadge: string;
+  heroHeadline: {
+    prefix: string;
+    highlight: string;
+    suffix: string;
+  };
+  heroDescription: string;
+  contact: {
+    email: string;
+    phone: string;
+    whatsapp: string;
+    location: string;
+    availability: string;
+  };
+  socials: {
+    github: string;
+    linkedin: string;
+    facebook: string;
+    instagram: string;
+  };
+  stats: SiteStatItem[];
+}
+
+export type InquiryStatus = 'new' | 'in-progress' | 'replied' | 'archived';
+
+export interface InquiryItem {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  projectType: string;
+  message: string;
+  status: InquiryStatus;
+  adminNote?: string;
+  source?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export const SITE_CONFIG: SiteSettings = {
   parentBrand: 'KRM Group',
   techDivision: 'KRM Technologies',
   tagline: 'A Privately Owned Group of Companies Built on Vision, Trust & Excellence.',

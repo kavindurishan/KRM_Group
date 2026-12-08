@@ -15,7 +15,13 @@ const ICON_MAP: Record<ServiceItem['iconName'], React.FC<{ className?: string }>
   ShieldCheck,
 };
 
-export const ServicesSection: React.FC = () => {
+interface ServicesSectionProps {
+  services?: ServiceItem[];
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  services = KRM_SERVICES,
+}) => {
   return (
     <section id="services" className="relative py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,8 +45,8 @@ export const ServicesSection: React.FC = () => {
         </div>
 
         <div className="mt-12 grid sm:grid-cols-2 gap-6">
-          {KRM_SERVICES.map((service) => {
-            const Icon = ICON_MAP[service.iconName];
+          {services.map((service) => {
+            const Icon = ICON_MAP[service.iconName] || Globe;
             return (
               <div
                 key={service.id}

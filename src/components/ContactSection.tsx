@@ -9,7 +9,7 @@ import {
   Send,
   Sparkles,
 } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { SITE_CONFIG, SiteSettings } from '../data/siteData';
 import { submitProjectInquiry } from '../services/api';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
@@ -32,7 +32,13 @@ const PROJECT_TYPES = [
   'KRM Express (Upcoming Transport)',
 ];
 
-export const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  siteConfig?: SiteSettings;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  siteConfig = SITE_CONFIG,
+}) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0]);
@@ -88,12 +94,12 @@ export const ContactSection: React.FC = () => {
   const handleMailtoFallback = () => {
     const subject = encodeURIComponent(`[KRM Inquiry] ${projectType} — ${name}`);
     const body = encodeURIComponent(buildFormattedMessage());
-    window.location.href = `mailto:${SITE_CONFIG.contact.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
   };
 
   const handleWhatsAppLaunch = () => {
     const text = encodeURIComponent(buildFormattedMessage());
-    window.open(`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${text}`, '_blank');
+    window.open(`https://wa.me/${siteConfig.contact.whatsapp}?text=${text}`, '_blank');
   };
 
   return (
@@ -126,13 +132,13 @@ export const ContactSection: React.FC = () => {
             {/* Availability Pill */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              {SITE_CONFIG.contact.availability}
+              {siteConfig.contact.availability}
             </div>
 
             {/* Contact Info Cards */}
             <div className="space-y-3 pt-2">
               <a
-                href={`mailto:${SITE_CONFIG.contact.email}`}
+                href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#08132B] border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-colors"
               >
                 <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -143,13 +149,13 @@ export const ContactSection: React.FC = () => {
                     Direct Email
                   </div>
                   <div className="text-sm font-semibold text-[#03153E] dark:text-white">
-                    {SITE_CONFIG.contact.email}
+                    {siteConfig.contact.email}
                   </div>
                 </div>
               </a>
 
               <a
-                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
+                href={`https://wa.me/${siteConfig.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#08132B] border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-colors"
@@ -162,7 +168,7 @@ export const ContactSection: React.FC = () => {
                     Phone / WhatsApp
                   </div>
                   <div className="text-sm font-semibold text-[#03153E] dark:text-white">
-                    {SITE_CONFIG.contact.phone}
+                    {siteConfig.contact.phone}
                   </div>
                 </div>
               </a>
@@ -176,7 +182,7 @@ export const ContactSection: React.FC = () => {
                     Office Address
                   </div>
                   <div className="text-sm font-semibold text-[#03153E] dark:text-white">
-                    {SITE_CONFIG.contact.location}
+                    {siteConfig.contact.location}
                   </div>
                 </div>
               </div>

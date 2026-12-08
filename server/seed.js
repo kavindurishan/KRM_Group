@@ -1,11 +1,17 @@
 import { closeDb, getCollections } from './db.js';
-import { SEED_PROJECTS, SEED_VENTURES } from './seedData.js';
+import { ensureAdminAccount } from './auth.js';
+import {
+  SEED_PROJECTS,
+  SEED_SERVICES,
+  SEED_SITE_SETTINGS,
+  SEED_VENTURES,
+} from './seedData.js';
 
 async function runSeed() {
   const syncExisting = process.argv.includes('--sync') || process.argv.includes('--force');
 
   console.log('Connecting to MongoDB Atlas...');
-  const { db, projects, ventures, inquiries } = await getCollections();
+  const { db, projects, ventures, services, settings, inquiries, admins } = await getCollections();
   await db.command({ ping: 1 });
   console.log(`Connected to database: "${db.databaseName}"`);
 
@@ -14,12 +20,18 @@ async function runSeed() {
     projects.createIndex({ order: 1 }),
     ventures.createIndex({ id: 1 }, { unique: true }),
     ventures.createIndex({ order: 1 }),
+    services.createIndex({ id: 1 }, { unique: true }),
+    services.createIndex({ order: 1 }),
+    settings.createIndex({ id: 1 }, { unique: true }),
     inquiries.createIndex({ createdAt: -1 }),
   ]);
+
+  await ensureAdminAccount(admins);
 
   const now = new Date().toISOString();
   let upsertedProjects = 0;
   let upsertedVentures = 0;
+  let upsertedServices = 0;
 
   for (const project of SEED_PROJECTS) {
     const update = syncExisting
@@ -43,16 +55,37 @@ async function runSeed() {
     }
   }
 
-  const [totalProjects, totalVentures, totalInquiries] = await Promise.all([
-    projects.countDocuments(),
-    ventures.countDocuments(),
-    inquiries.countDocuments(),
-  ]);
+  for (const service of SEED_SERVICES) {
+    const update = syncExisting
+      ? { $set: { ...service, updatedAt: now }, $setOnInsert: { createdAt: now } }
+      : { $setOnInsert: { ...service, createdAt: now, updatedAt: now } };
+
+    const res = await services.updateOne({ id: service.id }, update, { upsert: true });
+    if (res.upsertedCount > 0 || (syncExisting && res.modifiedCount > 0)) {
+      upsertedServices += 1;
+    }
+  }
+
+  const settingsUpdate = syncExisting
+    ? { $set: { ...SEED_SITE_SETTINGS, updatedAt: now }, $setOnInsert: { createdAt: now } }
+    : { $setOnInsert: { ...SEED_SITE_SETTINGS, createdAt: now, updatedAt: now } };
+  await settings.updateOne({ id: 'site-config' }, settingsUpdate, { upsert: true });
+
+  const [totalProjects, totalVentures, totalServices, totalInquiries, totalAdmins] =
+    await Promise.all([
+      projects.countDocuments(),
+      ventures.countDocuments(),
+      services.countDocuments(),
+      inquiries.countDocuments(),
+      admins.countDocuments(),
+    ]);
 
   console.log('Seed completed successfully:');
   console.log(`  - Projects : ${totalProjects} total (${upsertedProjects} added/updated)`);
   console.log(`  - Ventures : ${totalVentures} total (${upsertedVentures} added/updated)`);
+  console.log(`  - Services : ${totalServices} total (${upsertedServices} added/updated)`);
   console.log(`  - Inquiries: ${totalInquiries} total`);
+  console.log(`  - Admins   : ${totalAdmins} configured`);
 }
 
 runSeed()

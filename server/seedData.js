@@ -198,118 +198,256 @@ export const SEED_PROJECTS = [
   },
 ];
 
+export const SEED_SERVICES = [
+  {
+    id: 'web-apps',
+    order: 1,
+    iconName: 'Globe',
+    title: 'Custom Web Applications',
+    description:
+      'Fast, secure, and scalable full-stack web apps tailored to complex business workflows, dashboards, booking engines, and customer portals.',
+    deliverables: [
+      'React / Next.js / TypeScript',
+      'Real-time Dashboards & Portals',
+      'Role-Based Auth & Admin Panels',
+    ],
+  },
+  {
+    id: 'mobile-apps',
+    order: 2,
+    iconName: 'Smartphone',
+    title: 'Mobile App Development',
+    description:
+      'High-performance mobile applications built for smooth responsiveness, offline resilience, and seamless user engagement.',
+    deliverables: [
+      'Cross-Platform Mobile Apps',
+      'Push Notifications & Live Sync',
+      'Offline-Ready & Cloud Connected',
+    ],
+  },
+  {
+    id: 'client-websites',
+    order: 3,
+    iconName: 'Layers',
+    title: 'Premium Business & E-Commerce Sites',
+    description:
+      'High-converting corporate websites and online stores engineered for speed, SEO dominance, and unmistakable brand authority.',
+    deliverables: [
+      'Responsive Multi-Device Layouts',
+      'Payment & Order Integrations',
+      'Technical SEO & Core Web Vitals',
+    ],
+  },
+  {
+    id: 'cloud-devops',
+    order: 4,
+    iconName: 'ShieldCheck',
+    title: 'Cloud Hosting, Security & Care',
+    description:
+      'Worry-free deployment, automated CI/CD pipelines, SSL security, database backups, and ongoing technical enhancements.',
+    deliverables: [
+      'Vercel / AWS / Cloud Deployment',
+      'Performance Audits & Security',
+      'Dedicated Ongoing Support',
+    ],
+  },
+];
+
+export const SEED_SITE_SETTINGS = {
+  id: 'site-config',
+  parentBrand: 'KRM Group',
+  techDivision: 'KRM Technologies',
+  tagline: 'A Privately Owned Group of Companies Built on Vision, Trust & Excellence.',
+  heroBadge: 'KRM GROUP OF COMPANIES • PRIVATE PARENT HOLDING',
+  heroHeadline: {
+    prefix: 'Uniting Visionary',
+    highlight: 'Companies & Ventures',
+    suffix: 'Under One Group.',
+  },
+  heroDescription:
+    'KRM Group of Companies is a privately owned parent organization dedicated to building, leading, and scaling impactful businesses across strategic industries. Guided by unified private leadership, operational discipline, and long-term vision, every KRM venture is built for lasting trust and excellence.',
+  contact: {
+    email: 'krmgroup.sl@gmail.com',
+    phone: '077 827 7802',
+    whatsapp: '94778277802',
+    location: '166/5, Stanley Thilakaratna Mawatha, Nugegoda',
+    availability: 'Open for Business Partnerships & Client Inquiries',
+  },
+  socials: {
+    github: 'https://github.com/',
+    linkedin: 'https://linkedin.com/',
+    facebook: 'https://facebook.com/',
+    instagram: 'https://instagram.com/',
+  },
+  stats: [
+    { value: 'Multi-Sector', label: 'Enterprise Vision', detail: 'Diversified Business Presence' },
+    { value: '100%', label: 'Privately Owned', detail: 'Independent Vision & Leadership' },
+    { value: 'Sri Lanka', label: 'Corporate Headquarters', detail: 'Nugegoda, Colombo' },
+    { value: 'Long-Term', label: 'Sustainable Growth', detail: 'Active & Upcoming Ventures' },
+  ],
+};
+
 let seedPromise = null;
 
 /**
- * Automatically populates initial projects and ventures if the database is empty,
+ * Automatically populates initial projects, ventures, services, and settings if empty,
  * and cleans up deprecated seed labels on existing default documents.
  */
-export async function ensureInitialSeed({ projects, ventures, inquiries }) {
+export async function ensureInitialSeed({ projects, ventures, services, settings, inquiries }) {
   if (seedPromise) return seedPromise;
 
   seedPromise = (async () => {
-    await Promise.all([
+    const indexTasks = [
       projects.createIndex({ id: 1 }, { unique: true }),
       projects.createIndex({ order: 1 }),
       ventures.createIndex({ id: 1 }, { unique: true }),
       ventures.createIndex({ order: 1 }),
       inquiries.createIndex({ createdAt: -1 }),
-    ]);
+    ];
 
-    const [projectCount, ventureCount] = await Promise.all([
+    if (services) {
+      indexTasks.push(
+        services.createIndex({ id: 1 }, { unique: true }),
+        services.createIndex({ order: 1 })
+      );
+    }
+    if (settings) {
+      indexTasks.push(settings.createIndex({ id: 1 }, { unique: true }));
+    }
+
+    await Promise.all(indexTasks);
+
+    const [projectCount, ventureCount, serviceCount] = await Promise.all([
       projects.countDocuments(),
       ventures.countDocuments(),
+      services ? services.countDocuments() : Promise.resolve(1),
     ]);
 
     const now = new Date().toISOString();
 
-    if (projectCount === 0) {
-      await projects.insertMany(
-        SEED_PROJECTS.map((item) => ({
+    if (services && serviceCount === 0) {
+      await services.insertMany(
+        SEED_SERVICES.map((item) => ({
           ...item,
           createdAt: now,
           updatedAt: now,
         }))
       );
-    } else {
-      await Promise.all([
-        projects.updateOne(
-          {
-            id: 'personal-project-01',
-            subtitle: 'Personal SaaS Expense, Cashflow & Analytics Web App',
-          },
-          {
-            $set: {
-              subtitle: 'Personal Expense, Cashflow & Analytics Web App',
-              'previewTheme.mockType': 'analytics',
-              updatedAt: now,
-            },
-          }
-        ),
-        projects.updateOne(
-          {
-            id: 'personal-project-02',
-            highlights: 'Cross-platform mobile UI with smooth gesture navigation',
-          },
-          {
-            $set: {
-              'highlights.$': 'Cross-platform mobile application with smooth gesture navigation',
-              updatedAt: now,
-            },
-          }
-        ),
-        projects.updateOne(
-          {
-            id: 'personal-project-04',
-            highlights: 'Modular plugin architecture ready for public SaaS expansion',
-          },
-          {
-            $set: {
-              description:
-                'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, schema validation, and deployment checklists.',
-              'highlights.$': 'Modular plugin architecture built for team-wide scalability',
-              updatedAt: now,
-            },
-          }
-        ),
-      ]);
     }
 
-    if (ventureCount === 0) {
-      await ventures.insertMany(
-        SEED_VENTURES.map((item) => ({
-          ...item,
-          createdAt: now,
-          updatedAt: now,
-        }))
+    if (settings) {
+      await settings.updateOne(
+        { id: 'site-config' },
+        {
+          $setOnInsert: {
+            ...SEED_SITE_SETTINGS,
+            createdAt: now,
+            updatedAt: now,
+          },
+        },
+        { upsert: true }
       );
-    } else {
-      await Promise.all([
-        ventures.updateOne(
-          {
-            id: 'krm-technologies',
-            focusAreas: 'iOS & Android Mobile Apps',
-          },
-          {
-            $set: {
-              description: SEED_VENTURES[0].description,
-              'focusAreas.$': 'Mobile Application Development',
-              updatedAt: now,
+    }
+
+    const seedMarker = settings ? await settings.findOne({ id: 'seed-state' }) : null;
+
+    if (!seedMarker) {
+      if (projectCount === 0) {
+        await projects.insertMany(
+          SEED_PROJECTS.map((item) => ({
+            ...item,
+            createdAt: now,
+            updatedAt: now,
+          }))
+        );
+      } else {
+        await Promise.all([
+          projects.updateOne(
+            {
+              id: 'personal-project-01',
+              subtitle: 'Personal SaaS Expense, Cashflow & Analytics Web App',
             },
-          }
-        ),
-        ventures.updateOne(
-          { id: 'krm-express' },
-          {
-            $setOnInsert: {
-              ...SEED_VENTURES[1],
-              createdAt: now,
-              updatedAt: now,
+            {
+              $set: {
+                subtitle: 'Personal Expense, Cashflow & Analytics Web App',
+                'previewTheme.mockType': 'analytics',
+                updatedAt: now,
+              },
+            }
+          ),
+          projects.updateOne(
+            {
+              id: 'personal-project-02',
+              highlights: 'Cross-platform mobile UI with smooth gesture navigation',
             },
-          },
+            {
+              $set: {
+                'highlights.$': 'Cross-platform mobile application with smooth gesture navigation',
+                updatedAt: now,
+              },
+            }
+          ),
+          projects.updateOne(
+            {
+              id: 'personal-project-04',
+              highlights: 'Modular plugin architecture ready for public SaaS expansion',
+            },
+            {
+              $set: {
+                description:
+                  'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, schema validation, and deployment checklists.',
+                'highlights.$': 'Modular plugin architecture built for team-wide scalability',
+                updatedAt: now,
+              },
+            }
+          ),
+        ]);
+      }
+
+      if (ventureCount === 0) {
+        await ventures.insertMany(
+          SEED_VENTURES.map((item) => ({
+            ...item,
+            createdAt: now,
+            updatedAt: now,
+          }))
+        );
+      } else {
+        await Promise.all([
+          ventures.updateOne(
+            {
+              id: 'krm-technologies',
+              focusAreas: 'iOS & Android Mobile Apps',
+            },
+            {
+              $set: {
+                description: SEED_VENTURES[0].description,
+                'focusAreas.$': 'Mobile Application Development',
+                updatedAt: now,
+              },
+            }
+          ),
+          ventures.updateOne(
+            { id: 'krm-express' },
+            {
+              $setOnInsert: {
+                ...SEED_VENTURES[1],
+                createdAt: now,
+                updatedAt: now,
+              },
+            },
+            { upsert: true }
+          ),
+        ]);
+      }
+
+      if (settings) {
+        await settings.updateOne(
+          { id: 'seed-state' },
+          { $set: { id: 'seed-state', initialized: true, updatedAt: now } },
           { upsert: true }
-        ),
-      ]);
+        );
+      }
     }
   })().catch((err) => {
     seedPromise = null;

@@ -13,7 +13,9 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
   ventures = KRM_VENTURES,
 }) => {
   const flagship =
-    ventures.find((v) => v.isFlagship || v.id === 'krm-technologies') ??
+    ventures.find((v) => v.isFlagship) ??
+    ventures.find((v) => v.id === 'krm-technologies') ??
+    ventures[0] ??
     KRM_VENTURES[0];
   const upcomingVentures = ventures.filter((v) => v.id !== flagship.id);
 
@@ -57,11 +59,23 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
               </div>
 
               <div className="pt-2">
-                <KrmLogo
-                  variant="technologies"
-                  theme="dark"
-                  markHeight="h-16 sm:h-20 lg:h-24"
-                />
+                {flagship.logoVariant === 'technologies' || flagship.id === 'krm-technologies' ? (
+                  <KrmLogo
+                    variant="technologies"
+                    theme="dark"
+                    markHeight="h-16 sm:h-20 lg:h-24"
+                  />
+                ) : flagship.logoVariant === 'express' ? (
+                  <KrmLogo
+                    variant="express"
+                    theme="dark"
+                    markHeight="h-16 sm:h-20 lg:h-24"
+                  />
+                ) : (
+                  <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-white">
+                    {flagship.name}
+                  </h3>
+                )}
               </div>
 
               <p className="text-lg sm:text-xl font-display font-semibold text-blue-50">
@@ -113,10 +127,13 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
           </div>
         </div>
 
-        {/* Upcoming Ventures Under KRM Group (KRM Express) */}
+        {/* Additional Ventures Under KRM Group */}
         {upcomingVentures.map((venture) => {
           const isExpress =
             venture.logoVariant === 'express' || venture.id === 'krm-express';
+          const isTech = venture.logoVariant === 'technologies';
+          const isActiveVenture =
+            venture.status === 'Active Flagship' || venture.status === 'Expanding';
 
           return (
             <div
@@ -127,20 +144,32 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
               <div className="relative grid lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7 space-y-5">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-700 border border-amber-500/30">
-                      <Clock className="w-3.5 h-3.5 text-amber-600" />
-                      UPCOMING VENTURE • COMING SOON
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
+                        isActiveVenture
+                          ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30'
+                          : 'bg-amber-500/10 text-amber-700 border-amber-500/30'
+                      }`}
+                    >
+                      <Clock
+                        className={`w-3.5 h-3.5 ${
+                          isActiveVenture ? 'text-emerald-600' : 'text-amber-600'
+                        }`}
+                      />
+                      {venture.status === 'Coming Soon'
+                        ? 'UPCOMING VENTURE • COMING SOON'
+                        : venture.status.toUpperCase()}
                     </span>
                     <span className="text-xs font-mono text-slate-500">
                       Subsidiary of KRM Group • {venture.badge}
                     </span>
                   </div>
 
-                  {isExpress ? (
+                  {isExpress || isTech ? (
                     <div className="pt-1">
                       <div className="inline-flex items-center rounded-2xl px-5 py-4 bg-gradient-to-b from-slate-50/80 to-blue-50/40 border border-slate-200/80">
                         <KrmLogo
-                          variant="express"
+                          variant={isExpress ? 'express' : 'technologies'}
                           theme="light"
                           markHeight="h-16 sm:h-20 lg:h-24"
                         />
@@ -161,8 +190,14 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
 
                   <div className="pt-1 flex flex-wrap items-center gap-4">
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
-                      <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                      Not Yet Started • In Pre-Launch Preparation
+                      <span
+                        className={`w-2 h-2 rounded-full animate-pulse ${
+                          isActiveVenture ? 'bg-emerald-500' : 'bg-amber-500'
+                        }`}
+                      />
+                      {isActiveVenture
+                        ? 'Active Division Under KRM Group'
+                        : 'Not Yet Started • In Pre-Launch Preparation'}
                     </span>
                     <a
                       href="#contact"
@@ -177,7 +212,7 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
                 <div className="lg:col-span-5">
                   <div className="rounded-2xl p-6 bg-slate-50/90 border border-slate-200/90 space-y-4">
                     <div className="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">
-                      Planned Transport Vision
+                      {isExpress ? 'Planned Transport Vision' : 'Strategic Focus Areas'}
                     </div>
                     <ul className="space-y-3">
                       {venture.focusAreas.map((area) => (

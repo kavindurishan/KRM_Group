@@ -7,14 +7,15 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { SITE_CONFIG, SiteSettings } from '../data/siteData';
 import { KrmLogo } from './KrmLogo';
 
 interface HeroProps {
   theme: 'dark' | 'light';
+  siteConfig?: SiteSettings;
 }
 
-export const Hero: React.FC<HeroProps> = ({ theme }) => {
+export const Hero: React.FC<HeroProps> = ({ theme, siteConfig = SITE_CONFIG }) => {
   return (
     <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
       {/* Ambient Background Architecture */}
@@ -32,19 +33,19 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
           <div className="lg:col-span-7 space-y-7">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 text-xs font-mono tracking-wider">
               <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
-              {SITE_CONFIG.heroBadge}
+              {siteConfig.heroBadge}
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#03153E] dark:text-white">
-              {SITE_CONFIG.heroHeadline.prefix}{' '}
+              {siteConfig.heroHeadline.prefix}{' '}
               <span className="bg-gradient-to-r from-[#0051D5] via-[#0A7CFF] to-[#38BDF8] bg-clip-text text-transparent">
-                {SITE_CONFIG.heroHeadline.highlight}
+                {siteConfig.heroHeadline.highlight}
               </span>{' '}
-              {SITE_CONFIG.heroHeadline.suffix}
+              {siteConfig.heroHeadline.suffix}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300/90 max-w-2xl leading-relaxed">
-              {SITE_CONFIG.heroDescription}
+              {siteConfig.heroDescription}
             </p>
 
             {/* Primary CTA */}
@@ -136,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
 
         {/* Executive Metrics Strip */}
         <div className="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {SITE_CONFIG.stats.map((stat) => (
+          {siteConfig.stats.map((stat) => (
             <div
               key={stat.label}
               className="rounded-2xl p-5 sm:p-6 bg-white/80 dark:bg-[#071228]/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 hover:border-blue-500/40 transition-colors"

@@ -10,7 +10,21 @@ Copy `.env.example` to `.env` and set your MongoDB Atlas connection string:
 MONGODB_URI="mongodb+srv://<db_username>:<db_password>@cluster0.foccf57.mongodb.net/?compressors=zlib"
 MONGODB_DB_NAME="krm_group"
 PORT=5000
+ADMIN_EMAIL="krmgroup.sl@gmail.com"
+ADMIN_PASSWORD="KrmAdmin@2026"
+ADMIN_JWT_SECRET="replace-with-a-random-32-char-secret"
 ```
+
+## Admin Control Panel (`/admin`)
+
+Navigate directly to `/admin` (hidden from public site navigation) to sign in and manage:
+- **Dashboard Overview** — Real-time MongoDB counts & recent client inquiries
+- **Client Inquiries** — Status workflow (`New`, `In Progress`, `Replied`, `Archived`), internal admin notes & 1-click Email/WhatsApp replies
+- **Portfolio Projects** — Add, edit, reorder, or delete projects with live UI card preview & direct screenshot upload
+- **KRM Group Ventures** — Manage flagship & upcoming KRM Group subsidiaries
+- **Tech Services** — Edit KRM Technologies engineering solutions & deliverables
+- **Site & Contact Info** — Live updates to hotline, WhatsApp, email, office address, Hero copy, stats & social links
+- **Account Security** — Change admin email & password directly from the dashboard
 
 ## Quick Start
 
