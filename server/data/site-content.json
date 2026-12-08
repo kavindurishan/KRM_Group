@@ -8,7 +8,7 @@
       "subtitle": "Civil Engineering, Infrastructure & Heavy Machinery Fleet Web Platform",
       "category": "Client",
       "platform": "Web App",
-      "attribution": "Developed by KRM Technologies",
+      "attribution": "Engineered by KRM Technologies",
       "year": "2026",
       "description": "An enterprise corporate web platform built for a CIDA-registered civil engineering contractor in Sri Lanka, featuring an interactive heavy machinery rental & sales catalog, a filterable landmark infrastructure portfolio, instant WhatsApp tender & dispatch inquiry routing, and a custom PIN-secured CMS admin dashboard.",
       "highlights": [
@@ -46,7 +46,7 @@
       "subtitle": "Client Corporate Showcase & Digital Catalog",
       "category": "Client",
       "platform": "Corporate Web",
-      "attribution": "Developed by KRM Group",
+      "attribution": "Engineered by KRM Group",
       "year": "2026",
       "description": "A high-impact commercial website and interactive product catalog built for a growing business client, focused on lightning-fast load times, SEO visibility, and lead generation.",
       "highlights": [
@@ -67,41 +67,6 @@
         "to": "#2563EB",
         "accent": "#60A5FA",
         "mockType": "commerce"
-      },
-      "createdAt": "2026-12-08T14:46:43.881Z",
-      "updatedAt": "2026-12-08T14:46:43.881Z"
-    },
-    {
-      "_id": "e92f63295cc3164dede81eaa",
-      "id": "personal-project-01",
-      "order": 3,
-      "title": "PulseLedger Smart Finance",
-      "subtitle": "Personal Expense, Cashflow & Analytics Web App",
-      "category": "Personal",
-      "platform": "Web App",
-      "attribution": "Developed by KRM Technologies",
-      "year": "2025",
-      "description": "An in-house web application engineered to track multi-account cashflows, recurring subscriptions, and visual budget insights with clean interactive charts.",
-      "highlights": [
-        "Interactive real-time breakdown charts and monthly burn-rate forecasting",
-        "Instant search, smart category tagging, and CSV/PDF export",
-        "Dark & light responsive workspace engineered for daily speed"
-      ],
-      "techStack": [
-        "React",
-        "Vite",
-        "TypeScript",
-        "Tailwind CSS",
-        "Firebase"
-      ],
-      "liveUrl": "#",
-      "repoUrl": "#",
-      "previewTheme": {
-        "from": "#051B3B",
-        "via": "#0C3B75",
-        "to": "#0284C7",
-        "accent": "#2DD4BF",
-        "mockType": "analytics"
       },
       "createdAt": "2026-12-08T14:46:43.881Z",
       "updatedAt": "2026-12-08T14:46:43.881Z"

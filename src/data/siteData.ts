@@ -7,13 +7,19 @@
 
 export type ProjectCategory = 'Client Project' | 'In-House Product' | 'Web App' | 'Mobile App';
 
+export type ClientBadgePosition = 'top-right' | 'top-left';
+
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
   category: 'Client' | 'Personal';
+  /** Whether to show the "Client Platform" badge on the card (defaults to true when category === 'Client') */
+  showClientBadge?: boolean;
+  /** Where to place the "Client Platform" badge when enabled */
+  clientBadgePosition?: ClientBadgePosition;
   platform: 'Web App' | 'Mobile & Web' | 'Corporate Web';
-  attribution: 'Developed by KRM Technologies' | 'Developed by KRM Group';
+  attribution: 'Engineered by KRM Technologies' | 'Engineered by KRM Group';
   year: string;
   description: string;
   highlights: string[];
@@ -30,6 +36,13 @@ export interface ProjectItem {
     accent: string;
     mockType: 'dashboard' | 'commerce' | 'analytics' | 'saas' | 'mobile' | 'portal' | 'automation';
   };
+}
+
+export function isClientBadgeEnabled(project: ProjectItem): boolean {
+  if (typeof project.showClientBadge === 'boolean') {
+    return project.showClientBadge;
+  }
+  return project.category === 'Client';
 }
 
 export interface VentureItem {
@@ -218,7 +231,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     subtitle: 'Client Business Operations & Booking Web Platform',
     category: 'Client',
     platform: 'Web App',
-    attribution: 'Developed by KRM Technologies',
+    attribution: 'Engineered by KRM Technologies',
     year: '2026',
     description:
       'A complete client-commissioned web platform featuring real-time appointment & service management, automated customer notifications, and an executive analytics dashboard.',
@@ -243,7 +256,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     subtitle: 'Client Corporate Showcase & Digital Catalog',
     category: 'Client',
     platform: 'Corporate Web',
-    attribution: 'Developed by KRM Group',
+    attribution: 'Engineered by KRM Group',
     year: '2026',
     description:
       'A high-impact commercial website and interactive product catalog built for a growing business client, focused on lightning-fast load times, SEO visibility, and lead generation.',
@@ -268,7 +281,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     subtitle: 'Personal Expense, Cashflow & Analytics Web App',
     category: 'Personal',
     platform: 'Web App',
-    attribution: 'Developed by KRM Technologies',
+    attribution: 'Engineered by KRM Technologies',
     year: '2025',
     description:
       'An in-house web application engineered to track multi-account cashflows, recurring subscriptions, and visual budget insights with clean interactive charts.',
@@ -294,7 +307,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     subtitle: 'Cross-Platform Field Task & Live Tracking App',
     category: 'Personal',
     platform: 'Mobile & Web',
-    attribution: 'Developed by KRM Technologies',
+    attribution: 'Engineered by KRM Technologies',
     year: '2025',
     description:
       'A mobile-first application and synced web dispatcher designed for real-time task updates, status check-ins, and seamless mobile workflows on the go.',
@@ -319,7 +332,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     subtitle: 'Interactive Event Registration & Member Portal',
     category: 'Personal',
     platform: 'Web App',
-    attribution: 'Developed by KRM Group',
+    attribution: 'Engineered by KRM Group',
     year: '2025',
     description:
       'A modern web portal for hosting digital & physical events, generating QR passes, managing attendee registrations, and publishing live announcements.',
@@ -344,7 +357,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     subtitle: 'Internal Developer Productivity & API Testing Suite',
     category: 'Personal',
     platform: 'Web App',
-    attribution: 'Developed by KRM Technologies',
+    attribution: 'Engineered by KRM Technologies',
     year: '2026',
     description:
       'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, schema validation, and deployment checklists.',

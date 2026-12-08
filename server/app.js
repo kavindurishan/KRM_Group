@@ -16,6 +16,9 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function sanitizeDoc(doc) {
   if (!doc) return doc;
   const { _id, ...rest } = doc;
+  if (typeof rest.attribution === 'string') {
+    rest.attribution = rest.attribution.replace(/^Developed by\b/i, 'Engineered by');
+  }
   return rest;
 }
 
@@ -58,12 +61,19 @@ function sanitizeProjectPayload(body, existingId) {
   const title = String(body?.title ?? '').trim().slice(0, 140);
   const subtitle = String(body?.subtitle ?? '').trim().slice(0, 200);
   const category = body?.category === 'Client' ? 'Client' : 'Personal';
+  const showClientBadge =
+    typeof body?.showClientBadge === 'boolean' ? body.showClientBadge : category === 'Client';
+  const validBadgePositions = ['top-right', 'top-left'];
+  const clientBadgePosition = validBadgePositions.includes(body?.clientBadgePosition)
+    ? body.clientBadgePosition
+    : 'top-right';
   const validPlatforms = ['Web App', 'Mobile & Web', 'Corporate Web'];
   const platform = validPlatforms.includes(body?.platform) ? body.platform : 'Web App';
-  const validAttributions = ['Developed by KRM Technologies', 'Developed by KRM Group'];
-  const attribution = validAttributions.includes(body?.attribution)
-    ? body.attribution
-    : 'Developed by KRM Technologies';
+  const rawAttr = String(body?.attribution ?? '').replace(/^Developed by\b/i, 'Engineered by');
+  const validAttributions = ['Engineered by KRM Technologies', 'Engineered by KRM Group'];
+  const attribution = validAttributions.includes(rawAttr)
+    ? rawAttr
+    : 'Engineered by KRM Technologies';
   const year = String(body?.year ?? new Date().getFullYear()).trim().slice(0, 12);
   const description = String(body?.description ?? '').trim().slice(0, 2500);
   const highlights = normalizeStringArray(body?.highlights, 12, 300);
@@ -95,6 +105,8 @@ function sanitizeProjectPayload(body, existingId) {
     title,
     subtitle,
     category,
+    showClientBadge,
+    clientBadgePosition,
     platform,
     attribution,
     year,

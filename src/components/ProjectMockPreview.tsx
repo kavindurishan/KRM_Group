@@ -1,16 +1,29 @@
 import React from 'react';
-import { ProjectItem } from '../data/siteData';
+import { isClientBadgeEnabled, ProjectItem } from '../data/siteData';
 
 interface ProjectMockPreviewProps {
   project: ProjectItem;
+  inModal?: boolean;
 }
 
+const FROSTED_BADGE_CLASS =
+  'px-3 py-1 rounded-full text-[10px] font-mono font-medium bg-white/15 text-white backdrop-blur-md border border-white/20';
+
 /**
- * Renders either the user's real screenshot (if project.image is set in siteData.ts)
+ * Renders either the user's real screenshot (if project.image is set)
  * or a high-detail interactive-looking UI preview inside a sleek device frame.
  */
-export const ProjectMockPreview: React.FC<ProjectMockPreviewProps> = ({ project }) => {
+export const ProjectMockPreview: React.FC<ProjectMockPreviewProps> = ({
+  project,
+  inModal = false,
+}) => {
+  const showClient = isClientBadgeEnabled(project);
+
   if (project.image) {
+    const preferredPos = project.clientBadgePosition || 'top-right';
+    const pos = inModal && preferredPos === 'top-right' ? 'top-left' : preferredPos;
+    const posClass = pos === 'top-left' ? 'top-3 left-3' : 'top-3 right-3';
+
     return (
       <div className="relative h-56 w-full overflow-hidden bg-slate-950">
         <img
@@ -18,6 +31,11 @@ export const ProjectMockPreview: React.FC<ProjectMockPreviewProps> = ({ project 
           alt={project.title}
           className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
         />
+        {showClient && (
+          <span className={`absolute ${posClass} z-10 ${FROSTED_BADGE_CLASS}`}>
+            Client Platform
+          </span>
+        )}
       </div>
     );
   }
@@ -152,15 +170,19 @@ export const ProjectMockPreview: React.FC<ProjectMockPreviewProps> = ({ project 
         </div>
       )}
 
-      {/* Top-Left Category Pill */}
-      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#030B1B]/80 text-white backdrop-blur-md border border-white/15">
-        {project.category === 'Client' ? 'Client Platform' : 'In-House / Personal'}
-      </span>
+      {/* Client Platform Badge (Only shown for Client projects; Personal projects stay clean) */}
+      {showClient && (
+        <span className={`absolute top-3 left-3 z-10 ${FROSTED_BADGE_CLASS}`}>
+          Client Platform
+        </span>
+      )}
 
-      {/* Top-Right Platform Pill */}
-      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-white/15 text-white backdrop-blur-md border border-white/20">
-        {project.platform}
-      </span>
+      {/* Top-Right Platform Pill (Hidden inside modal so it doesn't overlap close button) */}
+      {!inModal && (
+        <span className={`absolute top-3 right-3 ${FROSTED_BADGE_CLASS}`}>
+          {project.platform}
+        </span>
+      )}
     </div>
   );
 };

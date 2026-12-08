@@ -106,7 +106,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   {/* Signature KRM Attribution Stamp */}
                   <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/60 text-[11px] font-mono text-blue-700 dark:text-sky-300 font-semibold">
                     <KrmLogo variant="mark" theme={theme} markHeight="h-3" />
-                    <span>{project.attribution}</span>
+                    <span>{project.attribution.replace(/^Developed by\b/i, 'Engineered by')}</span>
                   </div>
 
                   <h3 className="mt-2 font-display text-xl font-bold text-[#03153E] dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
@@ -166,13 +166,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <X className="w-5 h-5" />
             </button>
 
-            <ProjectMockPreview project={selectedProject} />
+            <ProjectMockPreview project={selectedProject} inModal />
 
             <div className="p-6 sm:p-8 space-y-6">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-blue-600 dark:text-sky-400">
                   <KrmLogo variant="mark" theme={theme} markHeight="h-3.5" />
-                  <span className="font-semibold">{selectedProject.attribution}</span>
+                  <span className="font-semibold">
+                    {selectedProject.attribution.replace(/^Developed by\b/i, 'Engineered by')}
+                  </span>
                   <span>•</span>
                   <span>{selectedProject.year}</span>
                 </div>
