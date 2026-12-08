@@ -1,9 +1,7 @@
 import React from 'react';
 import {
-  Cpu,
   Globe,
   Layers,
-  Palette,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -14,8 +12,6 @@ const ICON_MAP: Record<ServiceItem['iconName'], React.FC<{ className?: string }>
   Globe,
   Smartphone,
   Layers,
-  Cpu,
-  Palette,
   ShieldCheck,
 };
 
@@ -38,11 +34,11 @@ export const ServicesSection: React.FC = () => {
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md">
             Whether you need a high-converting business website, a bespoke client web app, or a
-            cross-platform mobile product—we engineer it cleanly from day one.
+            modern mobile application—we engineer it cleanly from day one.
           </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid sm:grid-cols-2 gap-6">
           {KRM_SERVICES.map((service) => {
             const Icon = ICON_MAP[service.iconName];
             return (

@@ -48,22 +48,15 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
               {SITE_CONFIG.heroDescription}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary CTA */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
-                href="#portfolio"
+                href="#ecosystem"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-[#031B4E] via-[#0055D4] to-[#0A7CFF] hover:brightness-110 shadow-xl shadow-blue-600/25 transition-all"
               >
-                Explore Our Work
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#ecosystem"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-[#03153E] dark:text-slate-100 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50 shadow-sm transition-all"
-              >
-                <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Building2 className="w-4 h-4" />
                 Inside KRM Group
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 
@@ -140,7 +133,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
                     </div>
                     <div className="flex items-center gap-1.5 text-blue-100">
                       <Layers className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-                      <span>SaaS</span>
+                      <span>Websites</span>
                     </div>
                   </div>
                 </div>

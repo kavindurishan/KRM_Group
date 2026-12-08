@@ -7,10 +7,10 @@ export const SEED_VENTURES = [
     status: 'Active Flagship',
     tagline: 'Custom Software, Web Applications & Mobile Engineering',
     description:
-      'The core software engineering powerhouse under KRM Group. We partner with businesses and founders to architect, design, and ship production-grade web applications, corporate sites, and cross-platform mobile apps.',
+      'The core software engineering powerhouse under KRM Group. We partner with businesses and founders to architect, build, and ship production-grade web applications, corporate sites, and mobile applications.',
     focusAreas: [
       'Client Web Applications & Portals',
-      'iOS & Android Mobile Apps',
+      'Mobile Application Development',
       'Enterprise Websites & E-Commerce',
       'API & Cloud Infrastructure',
     ],
@@ -75,7 +75,7 @@ export const SEED_PROJECTS = [
     id: 'personal-project-01',
     order: 3,
     title: 'PulseLedger Smart Finance',
-    subtitle: 'Personal SaaS Expense, Cashflow & Analytics Web App',
+    subtitle: 'Personal Expense, Cashflow & Analytics Web App',
     category: 'Personal',
     platform: 'Web App',
     attribution: 'Developed by KRM Technologies',
@@ -95,7 +95,7 @@ export const SEED_PROJECTS = [
       via: '#0C3B75',
       to: '#0284C7',
       accent: '#2DD4BF',
-      mockType: 'saas',
+      mockType: 'analytics',
     },
   },
   {
@@ -110,7 +110,7 @@ export const SEED_PROJECTS = [
     description:
       'A mobile-first application and synced web dispatcher designed for real-time task updates, status check-ins, and seamless mobile workflows on the go.',
     highlights: [
-      'Cross-platform mobile UI with smooth gesture navigation',
+      'Cross-platform mobile application with smooth gesture navigation',
       'Offline-resilient state syncing with cloud backend',
       'Unified web admin view + companion mobile interface',
     ],
@@ -160,10 +160,10 @@ export const SEED_PROJECTS = [
     attribution: 'Developed by KRM Technologies',
     year: '2026',
     description:
-      'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, UI token generation, and deployment checklists.',
+      'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, schema validation, and deployment checklists.',
     highlights: [
       'Zero-latency local-first tools built for daily software engineering',
-      'Modular plugin architecture ready for public SaaS expansion',
+      'Modular plugin architecture built for team-wide scalability',
       'Clean keyboard-driven command interface',
     ],
     techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Web Workers'],
@@ -182,7 +182,8 @@ export const SEED_PROJECTS = [
 let seedPromise = null;
 
 /**
- * Automatically populates initial projects and ventures if the database is empty.
+ * Automatically populates initial projects and ventures if the database is empty,
+ * and cleans up deprecated seed labels on existing default documents.
  */
 export async function ensureInitialSeed({ projects, ventures, inquiries }) {
   if (seedPromise) return seedPromise;
@@ -211,6 +212,48 @@ export async function ensureInitialSeed({ projects, ventures, inquiries }) {
           updatedAt: now,
         }))
       );
+    } else {
+      await Promise.all([
+        projects.updateOne(
+          {
+            id: 'personal-project-01',
+            subtitle: 'Personal SaaS Expense, Cashflow & Analytics Web App',
+          },
+          {
+            $set: {
+              subtitle: 'Personal Expense, Cashflow & Analytics Web App',
+              'previewTheme.mockType': 'analytics',
+              updatedAt: now,
+            },
+          }
+        ),
+        projects.updateOne(
+          {
+            id: 'personal-project-02',
+            highlights: 'Cross-platform mobile UI with smooth gesture navigation',
+          },
+          {
+            $set: {
+              'highlights.$': 'Cross-platform mobile application with smooth gesture navigation',
+              updatedAt: now,
+            },
+          }
+        ),
+        projects.updateOne(
+          {
+            id: 'personal-project-04',
+            highlights: 'Modular plugin architecture ready for public SaaS expansion',
+          },
+          {
+            $set: {
+              description:
+                'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, schema validation, and deployment checklists.',
+              'highlights.$': 'Modular plugin architecture built for team-wide scalability',
+              updatedAt: now,
+            },
+          }
+        ),
+      ]);
     }
 
     if (ventureCount === 0) {
@@ -220,6 +263,20 @@ export async function ensureInitialSeed({ projects, ventures, inquiries }) {
           createdAt: now,
           updatedAt: now,
         }))
+      );
+    } else {
+      await ventures.updateOne(
+        {
+          id: 'krm-technologies',
+          focusAreas: 'iOS & Android Mobile Apps',
+        },
+        {
+          $set: {
+            description: SEED_VENTURES[0].description,
+            'focusAreas.$': 'Mobile Application Development',
+            updatedAt: now,
+          },
+        }
       );
     }
   })().catch((err) => {

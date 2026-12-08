@@ -28,7 +28,7 @@ export interface ProjectItem {
     via: string;
     to: string;
     accent: string;
-    mockType: 'dashboard' | 'commerce' | 'saas' | 'mobile' | 'portal' | 'automation';
+    mockType: 'dashboard' | 'commerce' | 'analytics' | 'saas' | 'mobile' | 'portal' | 'automation';
   };
 }
 
@@ -45,7 +45,7 @@ export interface VentureItem {
 
 export interface ServiceItem {
   id: string;
-  iconName: 'Globe' | 'Smartphone' | 'Layers' | 'Cpu' | 'Palette' | 'ShieldCheck';
+  iconName: 'Globe' | 'Smartphone' | 'Layers' | 'ShieldCheck';
   title: string;
   description: string;
   deliverables: string[];
@@ -92,10 +92,10 @@ export const KRM_VENTURES: VentureItem[] = [
     status: 'Active Flagship',
     tagline: 'Custom Software, Web Applications & Mobile Engineering',
     description:
-      'The core software engineering powerhouse under KRM Group. We partner with businesses and founders to architect, design, and ship production-grade web applications, corporate sites, and cross-platform mobile apps.',
+      'The core software engineering powerhouse under KRM Group. We partner with businesses and founders to architect, build, and ship production-grade web applications, corporate sites, and mobile applications.',
     focusAreas: [
       'Client Web Applications & Portals',
-      'iOS & Android Mobile Apps',
+      'Mobile Application Development',
       'Enterprise Websites & E-Commerce',
       'API & Cloud Infrastructure',
     ],
@@ -117,8 +117,8 @@ export const KRM_SERVICES: ServiceItem[] = [
     iconName: 'Smartphone',
     title: 'Mobile App Development',
     description:
-      'Sleek, native-feel Android and iOS mobile applications built for smooth performance, offline resilience, and intuitive user engagement.',
-    deliverables: ['React Native / Flutter Apps', 'Push Notifications & Live Sync', 'Play Store & App Store Ready'],
+      'High-performance mobile applications built for smooth responsiveness, offline resilience, and seamless user engagement.',
+    deliverables: ['Cross-Platform Mobile Apps', 'Push Notifications & Live Sync', 'Offline-Ready & Cloud Connected'],
   },
   {
     id: 'client-websites',
@@ -126,23 +126,7 @@ export const KRM_SERVICES: ServiceItem[] = [
     title: 'Premium Business & E-Commerce Sites',
     description:
       'High-converting corporate websites and online stores engineered for speed, SEO dominance, and unmistakable brand authority.',
-    deliverables: ['Bespoke Responsive UI', 'Payment & Order Integrations', 'Technical SEO & Core Web Vitals'],
-  },
-  {
-    id: 'saas-products',
-    iconName: 'Cpu',
-    title: 'MVP & SaaS Product Engineering',
-    description:
-      'From initial concept to production launch—helping founders and internal teams turn ambitious ideas into revenue-ready software products.',
-    deliverables: ['Scalable Multi-Tenant Architecture', 'REST / GraphQL API Design', 'Subscription & Analytics Setup'],
-  },
-  {
-    id: 'ui-ux',
-    iconName: 'Palette',
-    title: 'UI/UX Architecture & Prototyping',
-    description:
-      'Modern interfaces crafted with clarity, micro-interactions, dark/light adaptability, and accessibility across every screen size.',
-    deliverables: ['Design Systems & Component Kits', 'Interactive User Flows', 'Conversion-Focused Layouts'],
+    deliverables: ['Responsive Multi-Device Layouts', 'Payment & Order Integrations', 'Technical SEO & Core Web Vitals'],
   },
   {
     id: 'cloud-devops',
@@ -211,7 +195,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
     id: 'personal-project-01',
     title: 'PulseLedger Smart Finance',
-    subtitle: 'Personal SaaS Expense, Cashflow & Analytics Web App',
+    subtitle: 'Personal Expense, Cashflow & Analytics Web App',
     category: 'Personal',
     platform: 'Web App',
     attribution: 'Developed by KRM Technologies',
@@ -231,7 +215,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       via: '#0C3B75',
       to: '#0284C7',
       accent: '#2DD4BF',
-      mockType: 'saas',
+      mockType: 'analytics',
     },
   },
   {
@@ -245,7 +229,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     description:
       'A mobile-first application and synced web dispatcher designed for real-time task updates, status check-ins, and seamless mobile workflows on the go.',
     highlights: [
-      'Cross-platform mobile UI with smooth gesture navigation',
+      'Cross-platform mobile application with smooth gesture navigation',
       'Offline-resilient state syncing with cloud backend',
       'Unified web admin view + companion mobile interface',
     ],
@@ -293,10 +277,10 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     attribution: 'Developed by KRM Technologies',
     year: '2026',
     description:
-      'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, UI token generation, and deployment checklists.',
+      'A fast browser-based utility suite built under KRM Labs to streamline payload inspection, webhook testing, schema validation, and deployment checklists.',
     highlights: [
       'Zero-latency local-first tools built for daily software engineering',
-      'Modular plugin architecture ready for public SaaS expansion',
+      'Modular plugin architecture built for team-wide scalability',
       'Clean keyboard-driven command interface',
     ],
     techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Web Workers'],
@@ -315,27 +299,27 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
 export const ENGINEERING_PROCESS = [
   {
     step: '01',
-    title: 'Discovery & Architecture',
+    title: 'Discovery & Requirements',
     description:
-      'We break down your business goals, user journeys, and future scalability requirements into a crystal-clear technical blueprint.',
+      'We break down your business goals, operational workflows, and future scalability requirements into a crystal-clear technical blueprint.',
   },
   {
     step: '02',
-    title: 'UI/UX & Interactive Prototype',
+    title: 'System & API Architecture',
     description:
-      'Before heavy coding, we craft sleek, modern interfaces aligned with your brand—ensuring intuitive flows on desktop and mobile.',
+      'Before heavy coding, we structure clean data models, secure API contracts, and modular system architecture across web and mobile.',
   },
   {
     step: '03',
     title: 'Full-Stack Agile Engineering',
     description:
-      'Clean, modular, type-safe code built with modern frameworks, rigorous performance testing, and secure API architecture.',
+      'Clean, modular, type-safe code built with modern frameworks, rigorous performance testing, and reliable backend integration.',
   },
   {
     step: '04',
-    title: 'Launch, Scale & Evolve',
+    title: 'Launch, Scale & Support',
     description:
-      'Seamless cloud deployment, SEO & speed optimization, and long-term partnership backed by KRM Technologies.',
+      'Seamless cloud deployment, SEO & speed optimization, and long-term technical partnership backed by KRM Technologies.',
   },
 ];
 

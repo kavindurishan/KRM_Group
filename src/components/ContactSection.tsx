@@ -26,9 +26,8 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' 
 
 const PROJECT_TYPES = [
   'Client Web Application',
-  'Mobile App (iOS & Android)',
+  'Mobile Application',
   'Business / E-Commerce Website',
-  'SaaS / MVP Product',
   'KRM Group Partnership',
 ];
 

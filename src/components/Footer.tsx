@@ -104,9 +104,9 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
                 </span>
               </li>
               <li className="flex items-center justify-between">
-                <span>SaaS & Cloud Engineering</span>
+                <span>Cloud Hosting & Support</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-sky-400">
-                  FULL-STACK
+                  CLOUD
                 </span>
               </li>
             </ul>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Check, Cpu } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Cpu } from 'lucide-react';
 import { KRM_VENTURES, VentureItem } from '../data/siteData';
 import { KrmLogo } from './KrmLogo';
 
@@ -78,9 +78,10 @@ export const GroupEcosystem: React.FC<GroupEcosystemProps> = ({
                 </a>
                 <a
                   href="#portfolio"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm transition-colors"
+                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#031B4E] via-[#0055D4] to-[#0A7CFF] hover:brightness-110 shadow-xl shadow-blue-600/25 transition-all"
                 >
                   View Delivered Sites
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
