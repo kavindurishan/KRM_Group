@@ -69,4 +69,9 @@ function krmSocialMetaPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), krmSocialMetaPlugin(), krmMongoApiPlugin()],
+  server: {
+    watch: {
+      ignored: ['**/server/data/**'],
+    },
+  },
 });

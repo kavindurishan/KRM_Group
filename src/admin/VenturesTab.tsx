@@ -46,15 +46,15 @@ export const VenturesTab: React.FC<VenturesTabProps> = ({ onNotify, onCountsChan
   const [focusText, setFocusText] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const loadVentures = async () => {
-    setLoading(true);
+  const loadVentures = async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const res = await fetchAdminVentures();
       setVentures(res.ventures);
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Failed to load ventures.');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -99,7 +99,7 @@ export const VenturesTab: React.FC<VenturesTabProps> = ({ onNotify, onCountsChan
         onNotify('success', `Venture "${draft.name}" updated.`);
       }
       setEditingMode(null);
-      await loadVentures();
+      await loadVentures(true);
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Failed to save venture.');
     } finally {
@@ -132,7 +132,7 @@ export const VenturesTab: React.FC<VenturesTabProps> = ({ onNotify, onCountsChan
       setVentures(res.ventures);
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Failed to reorder ventures.');
-      loadVentures();
+      loadVentures(true);
     }
   };
 

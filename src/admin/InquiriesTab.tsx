@@ -124,10 +124,14 @@ export const InquiriesTab: React.FC<InquiriesTabProps> = ({ onNotify, onCountsCh
   const handleDelete = async (inquiry: InquiryItem) => {
     if (!window.confirm(`Delete inquiry from "${inquiry.name}"? This cannot be undone.`)) return;
     try {
+      const currentIdx = filtered.findIndex((item) => item.id === inquiry.id);
       await deleteAdminInquiry(inquiry.id);
+      const remainingFiltered = filtered.filter((item) => item.id !== inquiry.id);
       setInquiries((prev) => prev.filter((item) => item.id !== inquiry.id));
-      if (selectedId === inquiry.id) {
-        setSelectedId(null);
+      if (selected?.id === inquiry.id) {
+        const nextNeighbor =
+          remainingFiltered[currentIdx] || remainingFiltered[currentIdx - 1] || null;
+        setSelectedId(nextNeighbor ? nextNeighbor.id : null);
       }
       onCountsChanged();
       onNotify('success', 'Inquiry deleted.');

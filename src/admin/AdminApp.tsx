@@ -45,15 +45,123 @@ interface ToastState {
   message: string;
 }
 
+const VALID_TABS: AdminTabId[] = [
+  'overview',
+  'inquiries',
+  'projects',
+  'ventures',
+  'services',
+  'settings',
+  'account',
+];
+
+function resolveInitialAdminTab(): AdminTabId {
+  if (typeof window === 'undefined') return 'overview';
+
+  const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+  if (parts[0] === 'admin' && parts[1] && VALID_TABS.includes(parts[1] as AdminTabId)) {
+    return parts[1] as AdminTabId;
+  }
+
+  try {
+    const saved = sessionStorage.getItem('krm_admin_active_tab');
+    if (saved && VALID_TABS.includes(saved as AdminTabId)) {
+      return saved as AdminTabId;
+    }
+  } catch {
+    // Ignore storage error
+  }
+
+  return 'overview';
+}
+
 export const AdminApp: React.FC<AdminAppProps> = ({ onExitToSite }) => {
   const [admin, setAdmin] = useState<AdminUser | null>(null);
   const [checkingAuth, setCheckingAuth] = useState<boolean>(() => Boolean(getAdminToken()));
-  const [activeTab, setActiveTab] = useState<AdminTabId>('overview');
+  const [activeTab, setActiveTabState] = useState<AdminTabId>(resolveInitialAdminTab);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [overview, setOverview] = useState<AdminOverviewResponse | null>(null);
   const [loadingOverview, setLoadingOverview] = useState(false);
   const [openNewProjectOnMount, setOpenNewProjectOnMount] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
+
+  const setActiveTab = useCallback((nextTab: AdminTabId) => {
+    setActiveTabState((prevTab) => {
+      try {
+        sessionStorage.setItem('krm_admin_active_tab', nextTab);
+        if (prevTab !== nextTab) {
+          sessionStorage.removeItem('krm_admin_scroll_y');
+        }
+      } catch {
+        // Ignore storage error
+      }
+      const targetUrl = nextTab === 'overview' ? '/admin' : `/admin/${nextTab}`;
+      if (typeof window !== 'undefined' && window.location.pathname !== targetUrl) {
+        window.history.replaceState(null, '', targetUrl);
+      }
+      if (typeof window !== 'undefined' && prevTab !== nextTab) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+      return nextTab;
+    });
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('krm_admin_active_tab', activeTab);
+    } catch {
+      // Ignore
+    }
+    const targetUrl = activeTab === 'overview' ? '/admin' : `/admin/${activeTab}`;
+    if (window.location.pathname !== targetUrl) {
+      window.history.replaceState(null, '', targetUrl);
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (!admin) return;
+
+    let savedY = 0;
+    try {
+      savedY = Number(sessionStorage.getItem('krm_admin_scroll_y') || '0');
+    } catch {
+      savedY = 0;
+    }
+
+    let restored = savedY <= 0;
+    const tryRestoreScroll = () => {
+      if (restored) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll >= savedY - 40) {
+        window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
+        restored = true;
+      }
+    };
+
+    tryRestoreScroll();
+    const observer = new ResizeObserver(() => tryRestoreScroll());
+    observer.observe(document.body);
+    const stopRestoreTimer = setTimeout(() => {
+      restored = true;
+      observer.disconnect();
+    }, 2000);
+
+    const handleScroll = () => {
+      if (!restored) return;
+      try {
+        sessionStorage.setItem('krm_admin_scroll_y', String(Math.round(window.scrollY)));
+      } catch {
+        // Ignore
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      clearTimeout(stopRestoreTimer);
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [admin]);
 
   const notify = useCallback((type: 'success' | 'error', message: string) => {
     const id = Date.now();
